@@ -10,6 +10,7 @@ import {
 	SettingsHeaderTitle,
 } from "#/components/SettingsHeader/SettingsHeader";
 import { Stack } from "#/components/Stack/Stack";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { OAuth2AppForm } from "./OAuth2AppForm";
 
 type CreateOAuth2AppProps = {
@@ -31,6 +32,8 @@ export const CreateOAuth2AppPageView: FC<CreateOAuth2AppProps> = ({
 	defaultValues,
 	canCreateApp,
 }) => {
+	const { t } = useTranslation();
+
 	return (
 		<>
 			<Stack
@@ -41,14 +44,14 @@ export const CreateOAuth2AppPageView: FC<CreateOAuth2AppProps> = ({
 				<SettingsHeader>
 					<SettingsHeaderTitle>Add an OAuth2 application</SettingsHeaderTitle>
 					<SettingsHeaderDescription>
-						Configure an application to use Coder as an OAuth2 provider.
+						{t("deployment.oauth2.form.description")}
 					</SettingsHeaderDescription>
 				</SettingsHeader>
 
 				<Button variant="outline" asChild>
 					<RouterLink to="/deployment/oauth2-provider/apps">
 						<ChevronLeftIcon />
-						All OAuth2 Applications
+						{t("deployment.oauth2.all")}
 					</RouterLink>
 				</Button>
 			</Stack>

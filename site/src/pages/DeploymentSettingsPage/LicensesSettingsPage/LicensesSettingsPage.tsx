@@ -7,11 +7,13 @@ import { getErrorDetail, getErrorMessage } from "#/api/errors";
 import { entitlements, refreshEntitlements } from "#/api/queries/entitlements";
 import { insightsUserStatusCounts } from "#/api/queries/insights";
 import { useEmbeddedMetadata } from "#/hooks/useEmbeddedMetadata";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import LicensesSettingsPageView from "./LicensesSettingsPageView";
 
 const LicensesSettingsPage: FC = () => {
 	const queryClient = useQueryClient();
+	const { t } = useTranslation();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const success = searchParams.get("success");
 	const [confettiOn, setConfettiOn] = useState(false);
@@ -30,24 +32,24 @@ const LicensesSettingsPage: FC = () => {
 			toast.error(
 				getErrorMessage(
 					entitlementsQuery.error,
-					"Failed to fetch entitlements.",
+					t("deployment.licenses.entitlements.fetchError"),
 				),
 				{
 					description: getErrorDetail(entitlementsQuery.error),
 				},
 			);
 		}
-	}, [entitlementsQuery.error]);
+	}, [entitlementsQuery.error, t]);
 
 	const { mutate: removeLicenseApi, isPending: isRemovingLicense } =
 		useMutation({
 			mutationFn: API.removeLicense,
 			onSuccess: () => {
-				toast.success("Successfully removed license.");
+				toast.success(t("deployment.licenses.remove.success"));
 				void queryClient.invalidateQueries({ queryKey: ["licenses"] });
 			},
 			onError: (error) => {
-				toast.error("Failed to remove license.", {
+				toast.error(t("deployment.licenses.remove.error"), {
 					description: getErrorDetail(error),
 				});
 			},
@@ -76,7 +78,7 @@ const LicensesSettingsPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("License Settings")}</title>
+			<title>{pageTitle(t("deployment.licenses.pageTitle"))}</title>
 
 			<LicensesSettingsPageView
 				showConfetti={confettiOn}
@@ -100,11 +102,14 @@ const LicensesSettingsPage: FC = () => {
 				refreshEntitlements={async () => {
 					try {
 						await refreshEntitlementsMutation.mutateAsync();
-						toast.success("Successfully removed license.");
+						toast.success(t("deployment.licenses.remove.success"));
 					} catch (error) {
-						toast.error(getErrorMessage(error, "Failed to remove license."), {
-							description: getErrorDetail(error),
-						});
+						toast.error(
+							getErrorMessage(error, t("deployment.licenses.remove.error")),
+							{
+								description: getErrorDetail(error),
+							},
+						);
 					}
 				}}
 			/>

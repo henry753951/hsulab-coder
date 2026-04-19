@@ -28,6 +28,7 @@ import {
 	TableRow,
 } from "#/components/Table/Table";
 import { TableLoader } from "#/components/TableLoader/TableLoader";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { createDayString } from "#/utils/createDayString";
 import { OAuth2AppForm } from "./OAuth2AppForm";
 
@@ -76,6 +77,7 @@ export const EditOAuth2AppPageView: FC<EditOAuth2AppProps> = ({
 	error,
 }) => {
 	const theme = useTheme();
+	const { t } = useTranslation();
 	const [searchParams] = useSearchParams();
 	const [showDelete, setShowDelete] = useState<boolean>(false);
 
@@ -89,14 +91,14 @@ export const EditOAuth2AppPageView: FC<EditOAuth2AppProps> = ({
 				<SettingsHeader>
 					<SettingsHeaderTitle>Edit OAuth2 application</SettingsHeaderTitle>
 					<SettingsHeaderDescription>
-						Configure an application to use Coder as an OAuth2 provider.
+						{t("deployment.oauth2.form.description")}
 					</SettingsHeaderDescription>
 				</SettingsHeader>
 
 				<Button variant="outline" asChild>
 					<RouterLink to="/deployment/oauth2-provider/apps">
 						<ChevronLeftIcon />
-						All OAuth2 Applications
+						{t("deployment.oauth2.all")}
 					</RouterLink>
 				</Button>
 			</Stack>
@@ -107,14 +109,11 @@ export const EditOAuth2AppPageView: FC<EditOAuth2AppProps> = ({
 					open={Boolean(fullNewSecret)}
 					onConfirm={ackFullNewSecret}
 					onClose={ackFullNewSecret}
-					title="OAuth2 client secret"
+					title={t("deployment.oauth2.clientSecret.title")}
 					confirmText="OK"
 					description={
 						<>
-							<p>
-								Your new client secret is displayed below. Make sure to copy it
-								now; you will not be able to see it again.
-							</p>
+							<p>{t("deployment.oauth2.clientSecret.copyNow")}</p>
 							<CodeExample
 								code={fullNewSecret.client_secret_full}
 								className="min-h-auto select-all w-full mt-6"
@@ -127,8 +126,7 @@ export const EditOAuth2AppPageView: FC<EditOAuth2AppProps> = ({
 			<Stack>
 				{searchParams.has("created") && (
 					<Alert severity="info" dismissible>
-						Your OAuth2 application has been created. Generate a client secret
-						below to start using your application.
+						{t("deployment.oauth2.createdAlert")}
 					</Alert>
 				)}
 
@@ -143,26 +141,26 @@ export const EditOAuth2AppPageView: FC<EditOAuth2AppProps> = ({
 							confirmLoading={mutatingResource.deleteApp}
 							name={app.name}
 							entity="OAuth2 application"
-							info="Deleting this OAuth2 application will immediately invalidate all active sessions and API keys associated with it. Users currently authenticated through this application will be logged out and need to re-authenticate."
+							info={t("deployment.oauth2.delete.info")}
 							onConfirm={() => deleteApp(app.name)}
 							onCancel={() => setShowDelete(false)}
 						/>
 
 						<dl css={styles.dataList}>
-							<dt>Client ID</dt>
+							<dt>{t("deployment.oauth2.clientId")}</dt>
 							<dd>
 								<CopyableValue value={app.id} side="right">
 									{app.id} <CopyIcon className="size-icon-xs" />
 								</CopyableValue>
 							</dd>
-							<dt>Authorization URL</dt>
+							<dt>{t("deployment.oauth2.authorizationUrl")}</dt>
 							<dd>
 								<CopyableValue value={app.endpoints.authorization} side="right">
 									{app.endpoints.authorization}{" "}
 									<CopyIcon className="size-icon-xs" />
 								</CopyableValue>
 							</dd>
-							<dt>Token URL</dt>
+							<dt>{t("deployment.oauth2.tokenUrl")}</dt>
 							<dd>
 								<CopyableValue value={app.endpoints.token} side="right">
 									{app.endpoints.token} <CopyIcon className="size-icon-xs" />
@@ -183,7 +181,7 @@ export const EditOAuth2AppPageView: FC<EditOAuth2AppProps> = ({
 									onClick={() => setShowDelete(true)}
 									disabled={!canDeleteApp}
 								>
-									Delete&hellip;
+									{t("common.delete")}&hellip;
 								</Button>
 							}
 							disabled={!canEditApp}
@@ -224,6 +222,8 @@ const OAuth2AppSecretsTable: FC<OAuth2AppSecretsTableProps> = ({
 	mutatingResource,
 	deleteAppSecret,
 }) => {
+	const { t } = useTranslation();
+
 	return (
 		<>
 			<Stack
@@ -231,22 +231,24 @@ const OAuth2AppSecretsTable: FC<OAuth2AppSecretsTableProps> = ({
 				direction="row"
 				justifyContent="space-between"
 			>
-				<h2>Client secrets</h2>
+				<h2>{t("deployment.oauth2.clientSecrets.title")}</h2>
 				<Button
 					disabled={mutatingResource.createSecret}
 					type="submit"
 					onClick={generateAppSecret}
 				>
 					<Spinner loading={mutatingResource.createSecret} />
-					Generate secret
+					{t("deployment.oauth2.clientSecret.generate")}
 				</Button>
 			</Stack>
 
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead className="w-[80%]">Secret</TableHead>
-						<TableHead className="w-[20%]">Last Used</TableHead>
+						<TableHead className="w-[80%]">
+							{t("deployment.oauth2.clientSecrets.secret")}
+						</TableHead>
+						<TableHead className="w-[20%]">{t("common.lastUsed")}</TableHead>
 						<TableHead className="w-[1%]" />
 					</TableRow>
 				</TableHeader>
@@ -256,7 +258,7 @@ const OAuth2AppSecretsTable: FC<OAuth2AppSecretsTableProps> = ({
 						<TableRow>
 							<TableCell colSpan={999}>
 								<div className="text-center">
-									No client secrets have been generated.
+									{t("deployment.oauth2.clientSecret.empty")}
 								</div>
 							</TableCell>
 						</TableRow>
@@ -287,13 +289,16 @@ const OAuth2SecretRow: FC<OAuth2SecretRowProps> = ({
 	deleteAppSecret,
 	mutatingResource,
 }) => {
+	const { t } = useTranslation();
 	const [showDelete, setShowDelete] = useState<boolean>(false);
 
 	return (
 		<TableRow key={secret.id} data-testid={`secret-${secret.id}`}>
 			<TableCell>*****{secret.client_secret_truncated}</TableCell>
 			<TableCell data-chromatic="ignore">
-				{secret.last_used_at ? createDayString(secret.last_used_at) : "never"}
+				{secret.last_used_at
+					? createDayString(secret.last_used_at)
+					: t("common.neverLower")}
 			</TableCell>
 			<TableCell>
 				<ConfirmDialog
@@ -302,19 +307,15 @@ const OAuth2SecretRow: FC<OAuth2SecretRowProps> = ({
 					open={showDelete}
 					onConfirm={() => deleteAppSecret(secret.id)}
 					onClose={() => setShowDelete(false)}
-					title="Delete OAuth2 client secret"
+					title={t("deployment.oauth2.clientSecret.deleteTitle")}
 					confirmLoading={mutatingResource.deleteSecret}
-					confirmText="Delete"
-					description={
-						<>
-							Deleting <strong>*****{secret.client_secret_truncated}</strong> is
-							irreversible and will revoke all the tokens generated by it. Are
-							you sure you want to proceed?
-						</>
-					}
+					confirmText={t("common.delete")}
+					description={t("deployment.oauth2.clientSecret.deleteDescription", {
+						secret: secret.client_secret_truncated,
+					})}
 				/>
 				<Button variant="destructive" onClick={() => setShowDelete(true)}>
-					Delete&hellip;
+					{t("common.delete")}&hellip;
 				</Button>
 			</TableCell>
 		</TableRow>

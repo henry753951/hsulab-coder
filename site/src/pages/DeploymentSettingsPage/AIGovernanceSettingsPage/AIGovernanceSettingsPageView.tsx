@@ -10,6 +10,7 @@ import {
 	SettingsHeaderTitle,
 } from "#/components/SettingsHeader/SettingsHeader";
 import { Stack } from "#/components/Stack/Stack";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { deploymentGroupHasParent } from "#/utils/deployOptions";
 import { docs } from "#/utils/docs";
 import OptionsTable from "../OptionsTable";
@@ -23,6 +24,8 @@ type AIGovernanceSettingsPageViewProps = {
 export const AIGovernanceSettingsPageView: FC<
 	AIGovernanceSettingsPageViewProps
 > = ({ options, featureAIBridgeEntitled, featureAIBridgeEnabled }) => {
+	const { t } = useTranslation();
+
 	return (
 		<Stack direction="column" spacing={6}>
 			<SettingsHeader>
@@ -39,7 +42,7 @@ export const AIGovernanceSettingsPageView: FC<
 						AI Bridge
 					</SettingsHeaderTitle>
 					<SettingsHeaderDescription>
-						Monitor and manage AI requests across your deployment.
+						{t("deployment.aiGovernance.aiBridge.description")}
 					</SettingsHeaderDescription>
 				</SettingsHeader>
 
@@ -48,15 +51,14 @@ export const AIGovernanceSettingsPageView: FC<
 						{!featureAIBridgeEnabled && (
 							<Alert className="mb-12" severity="warning" prominent>
 								<AlertTitle>
-									AI Bridge is included in your license, but not set up yet.
+									{t("deployment.aiGovernance.aiBridge.notSetUpTitle")}
 								</AlertTitle>
 								<AlertDescription>
-									You have access to AI Governance, but it still needs to be
-									setup. Check out the{" "}
+									{t("deployment.aiGovernance.aiBridge.notSetUpPrefix")}{" "}
 									<Link href={docs("/ai-coder/ai-bridge")} target="_blank">
-										AI Bridge
+										{t("deployment.aiGovernance.aiBridge.title")}
 									</Link>{" "}
-									documentation to get started.
+									{t("deployment.aiGovernance.aiBridge.notSetUpSuffix")}
 								</AlertDescription>
 							</Alert>
 						)}

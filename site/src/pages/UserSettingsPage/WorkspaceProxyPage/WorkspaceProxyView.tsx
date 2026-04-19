@@ -18,6 +18,7 @@ import {
 import { TableEmpty } from "#/components/TableEmpty/TableEmpty";
 import { TableLoader } from "#/components/TableLoader/TableLoader";
 import type { ProxyLatencyReport } from "#/contexts/useProxyLatency";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { ProxyRow } from "./WorkspaceProxyRow";
 
 interface WorkspaceProxyViewProps {
@@ -38,13 +39,14 @@ export const WorkspaceProxyView: FC<WorkspaceProxyViewProps> = ({
 	hasLoaded,
 	selectProxyError,
 }) => {
+	const { t } = useTranslation();
+
 	return (
 		<Stack>
 			<SettingsHeader>
 				<SettingsHeaderTitle>Workspace Proxies</SettingsHeaderTitle>
 				<SettingsHeaderDescription>
-					Workspace proxies improve terminal and web app connections to
-					workspaces.
+					{t("settings.workspaceProxies.description")}
 				</SettingsHeaderDescription>
 			</SettingsHeader>
 
@@ -56,9 +58,13 @@ export const WorkspaceProxyView: FC<WorkspaceProxyViewProps> = ({
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead className="w-[70%]">Proxy</TableHead>
-						<TableHead className="w-[10%] text-right">Status</TableHead>
-						<TableHead className="w-[20%] text-right">Latency</TableHead>
+						<TableHead className="w-[70%]">{t("common.proxy")}</TableHead>
+						<TableHead className="w-[10%] text-right">
+							{t("common.status")}
+						</TableHead>
+						<TableHead className="w-[20%] text-right">
+							{t("common.latency")}
+						</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -67,7 +73,7 @@ export const WorkspaceProxyView: FC<WorkspaceProxyViewProps> = ({
 							<TableLoader />
 						</Cond>
 						<Cond condition={hasLoaded && proxies?.length === 0}>
-							<TableEmpty message="No workspace proxies found" />
+							<TableEmpty message={t("settings.workspaceProxies.empty")} />
 						</Cond>
 						<Cond>
 							{proxies?.map((proxy) => (

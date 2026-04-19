@@ -4,11 +4,13 @@ import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { API } from "#/api/api";
 import { getErrorDetail } from "#/api/errors";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import { AddNewLicensePageView } from "./AddNewLicensePageView";
 
 const AddNewLicensePage: FC = () => {
 	const navigate = useNavigate();
+	const { t } = useTranslation();
 
 	const {
 		mutate: saveLicenseKeyApi,
@@ -17,11 +19,11 @@ const AddNewLicensePage: FC = () => {
 	} = useMutation({
 		mutationFn: API.createLicense,
 		onSuccess: () => {
-			toast.success("You have successfully added a license.");
+			toast.success(t("deployment.licenses.add.success"));
 			navigate("/deployment/licenses?success=true");
 		},
 		onError: (error) =>
-			toast.error("Failed to save license key.", {
+			toast.error(t("deployment.licenses.add.error"), {
 				description: getErrorDetail(error),
 			}),
 	});
@@ -31,11 +33,11 @@ const AddNewLicensePage: FC = () => {
 			{ license: licenseKey },
 			{
 				onSuccess: () => {
-					toast.success("You have successfully added a license.");
+					toast.success(t("deployment.licenses.add.success"));
 					navigate("/deployment/licenses?success=true");
 				},
 				onError: (error) =>
-					toast.error("Failed to save license key.", {
+					toast.error(t("deployment.licenses.add.error"), {
 						description: getErrorDetail(error),
 					}),
 			},
@@ -44,7 +46,7 @@ const AddNewLicensePage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("License Settings")}</title>
+			<title>{pageTitle(t("deployment.licenses.pageTitle"))}</title>
 
 			<AddNewLicensePageView
 				isSavingLicense={isCreating}

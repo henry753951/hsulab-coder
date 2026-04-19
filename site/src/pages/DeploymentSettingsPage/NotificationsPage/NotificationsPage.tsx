@@ -21,6 +21,7 @@ import {
 } from "#/components/Tabs/Tabs";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
 import { useSearchParamsKey } from "#/hooks/useSearchParamsKey";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDeploymentConfig } from "#/modules/management/DeploymentConfigProvider";
 import { castNotificationMethod } from "#/modules/notifications/utils";
 import { deploymentGroupHasParent } from "#/utils/deployOptions";
@@ -40,6 +41,7 @@ function isNotificationTab(
 
 const NotificationsPage: FC = () => {
 	const { permissions } = useAuthenticated();
+	const { t } = useTranslation();
 	const { deploymentConfig } = useDeploymentConfig();
 	const canEditDeploymentConfig = permissions.editDeploymentConfig;
 	const [systemTemplatesByGroup, customTemplatesByGroup, dispatchMethods] =
@@ -76,7 +78,7 @@ const NotificationsPage: FC = () => {
 	};
 	return (
 		<>
-			<title>{pageTitle("Notifications Settings")}</title>
+			<title>{pageTitle(t("deployment.notifications.pageTitle"))}</title>
 
 			<SettingsHeader
 				actions={
@@ -87,7 +89,7 @@ const NotificationsPage: FC = () => {
 			>
 				<SettingsHeaderTitle>Notifications</SettingsHeaderTitle>
 				<SettingsHeaderDescription>
-					Control delivery methods for notifications on this deployment.
+					{t("deployment.notifications.description")}
 				</SettingsHeaderDescription>
 			</SettingsHeader>
 
@@ -96,9 +98,13 @@ const NotificationsPage: FC = () => {
 			) : (
 				<Tabs value={activeTab} onValueChange={tabState.setValue}>
 					<TabsList>
-						<TabsTrigger value="events">Events</TabsTrigger>
-						<TabsTrigger value="settings">Settings</TabsTrigger>
-						<TabsTrigger value="troubleshooting">Troubleshooting</TabsTrigger>
+						<TabsTrigger value="events">
+							{t("deployment.notifications.tabs.events")}
+						</TabsTrigger>
+						<TabsTrigger value="settings">{t("common.settings")}</TabsTrigger>
+						<TabsTrigger value="troubleshooting">
+							{t("deployment.notifications.tabs.troubleshooting")}
+						</TabsTrigger>
 					</TabsList>
 					<TabsContent value="events" className="py-6">
 						<NotificationEvents

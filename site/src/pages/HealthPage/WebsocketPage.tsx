@@ -8,6 +8,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "#/components/Tooltip/Tooltip";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { MONOSPACE_FONT_FAMILY } from "#/theme/constants";
 import { pageTitle } from "#/utils/page";
 import {
@@ -21,18 +22,21 @@ import {
 import { DismissWarningButton } from "./DismissWarningButton";
 
 const WebsocketPage = () => {
+	const { t } = useTranslation();
 	const healthStatus = useOutletContext<HealthcheckReport>();
 	const { websocket } = healthStatus;
 	const theme = useTheme();
 
 	return (
 		<>
-			<title>{pageTitle("Websocket - Health")}</title>
+			<title>
+				{pageTitle(t("health.section.websocket"), t("health.title"))}
+			</title>
 
 			<Header>
 				<HeaderTitle>
 					<HealthyDot severity={websocket.severity} />
-					Websocket
+					{t("health.section.websocket")}
 				</HeaderTitle>
 				<DismissWarningButton healthcheck="Websocket" />
 			</Header>
@@ -59,12 +63,14 @@ const WebsocketPage = () => {
 								{websocket.code}
 							</Pill>
 						</TooltipTrigger>
-						<TooltipContent side="bottom">Code</TooltipContent>
+						<TooltipContent side="bottom">
+							{t("health.field.code")}
+						</TooltipContent>
 					</Tooltip>
 				</section>
 
 				<section>
-					<SectionLabel>Body</SectionLabel>
+					<SectionLabel>{t("health.field.body")}</SectionLabel>
 					<div
 						css={{
 							backgroundColor: theme.palette.background.paper,
@@ -79,7 +85,7 @@ const WebsocketPage = () => {
 							websocket.body
 						) : (
 							<span css={{ color: theme.palette.text.secondary }}>
-								No body message
+								{t("health.noBodyMessage")}
 							</span>
 						)}
 					</div>

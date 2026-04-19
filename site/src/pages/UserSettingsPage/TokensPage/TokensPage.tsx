@@ -5,6 +5,7 @@ import { Link as RouterLink } from "react-router";
 import type { APIKeyWithOwner } from "#/api/typesGenerated";
 import { Button } from "#/components/Button/Button";
 import { Stack } from "#/components/Stack/Stack";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { Section } from "../Section";
 import { ConfirmDeleteDialog } from "./ConfirmDeleteDialog";
 import { useTokensData } from "./hooks";
@@ -13,6 +14,7 @@ import { TokensPageView } from "./TokensPageView";
 const cliCreateCommand = "coder tokens create";
 
 const TokensPage: FC = () => {
+	const { t } = useTranslation();
 	const [tokenToDelete, setTokenToDelete] = useState<
 		APIKeyWithOwner | undefined
 	>(undefined);
@@ -33,13 +35,13 @@ const TokensPage: FC = () => {
 	return (
 		<>
 			<Section
-				title="Tokens"
+				title={t("settings.tokens.title")}
 				css={styles.section}
 				description={
 					<>
-						Tokens are used to authenticate with the Coder API. You can create a
-						token with the Coder CLI using the <code>{cliCreateCommand}</code>{" "}
-						command.
+						{t("settings.tokens.descriptionPrefix")}{" "}
+						<code>{cliCreateCommand}</code>{" "}
+						{t("settings.tokens.descriptionCommand")}.
 					</>
 				}
 				layout="fluid"
@@ -64,16 +66,20 @@ const TokensPage: FC = () => {
 	);
 };
 
-const TokenActions: FC = () => (
-	<Stack direction="row" justifyContent="end" className="mb-2">
-		<Button asChild variant="outline">
-			<RouterLink to="new">
-				<PlusIcon />
-				Add token
-			</RouterLink>
-		</Button>
-	</Stack>
-);
+const TokenActions: FC = () => {
+	const { t } = useTranslation();
+
+	return (
+		<Stack direction="row" justifyContent="end" className="mb-2">
+			<Button asChild variant="outline">
+				<RouterLink to="new">
+					<PlusIcon />
+					{t("settings.tokens.add")}
+				</RouterLink>
+			</Button>
+		</Stack>
+	);
+};
 
 const styles = {
 	section: (theme) => css`

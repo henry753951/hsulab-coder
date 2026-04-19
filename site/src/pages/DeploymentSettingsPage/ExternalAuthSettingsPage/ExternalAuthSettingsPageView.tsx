@@ -20,6 +20,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "#/components/Table/Table";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { docs } from "#/utils/docs";
 
 type ExternalAuthSettingsPageViewProps = {
@@ -29,6 +30,8 @@ type ExternalAuthSettingsPageViewProps = {
 export const ExternalAuthSettingsPageView: FC<
 	ExternalAuthSettingsPageViewProps
 > = ({ config }) => {
+	const { t } = useTranslation();
+
 	return (
 		<>
 			<SettingsHeader
@@ -36,8 +39,7 @@ export const ExternalAuthSettingsPageView: FC<
 			>
 				<SettingsHeaderTitle>External Authentication</SettingsHeaderTitle>
 				<SettingsHeaderDescription>
-					Coder integrates with GitHub, GitLab, BitBucket, Azure Repos, and
-					OpenID Connect to authenticate developers with external services.
+					{t("deployment.externalAuth.description")}
 				</SettingsHeaderDescription>
 			</SettingsHeader>
 
@@ -55,8 +57,7 @@ export const ExternalAuthSettingsPageView: FC<
 
 			<div className="mt-6 mb-6">
 				<Alert severity="info" actions={<PremiumBadge key="enterprise" />}>
-					Integrating with multiple External authentication providers is an
-					Premium feature.
+					{t("deployment.externalAuth.premiumFeature")}
 				</Alert>
 			</div>
 
@@ -75,9 +76,13 @@ export const ExternalAuthSettingsPageView: FC<
 			>
 				<TableHeader>
 					<TableRow>
-						<TableHead className="w-1/3">ID</TableHead>
-						<TableHead className="w-1/3">Client ID</TableHead>
-						<TableHead className="w-1/3">Match</TableHead>
+						<TableHead className="w-1/3">{t("common.id")}</TableHead>
+						<TableHead className="w-1/3">
+							{t("deployment.oauth2.clientId")}
+						</TableHead>
+						<TableHead className="w-1/3">
+							{t("deployment.externalAuth.match")}
+						</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -86,7 +91,7 @@ export const ExternalAuthSettingsPageView: FC<
 						<TableRow>
 							<TableCell colSpan={999}>
 								<div className="text-center">
-									No providers have been configured!
+									{t("deployment.externalAuth.empty")}
 								</div>
 							</TableCell>
 						</TableRow>
@@ -97,7 +102,7 @@ export const ExternalAuthSettingsPageView: FC<
 								<TableRow key={name}>
 									<TableCell>{name}</TableCell>
 									<TableCell>{git.client_id}</TableCell>
-									<TableCell>{git.regex || "Not Set"}</TableCell>
+									<TableCell>{git.regex || t("health.notSet")}</TableCell>
 								</TableRow>
 							);
 						})}

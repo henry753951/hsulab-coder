@@ -13,6 +13,7 @@ import {
 	SettingsHeaderTitle,
 } from "#/components/SettingsHeader/SettingsHeader";
 import { Stack } from "#/components/Stack/Stack";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { Fieldset } from "../Fieldset";
 import { DividerWithText } from "./DividerWithText";
 
@@ -27,6 +28,8 @@ export const AddNewLicensePageView: FC<AddNewLicenseProps> = ({
 	isSavingLicense,
 	savingLicenseError,
 }) => {
+	const { t } = useTranslation();
+
 	function handleFileUploaded(files: File[]) {
 		const fileReader = new FileReader();
 		fileReader.onload = () => {
@@ -35,7 +38,7 @@ export const AddNewLicensePageView: FC<AddNewLicenseProps> = ({
 			onSaveLicenseKey(licenseKey);
 
 			fileReader.onerror = (error) => {
-				toast.error("Failed to read file.", {
+				toast.error(t("deployment.licenses.upload.readError"), {
 					description: getErrorDetail(error),
 				});
 			};
@@ -60,14 +63,14 @@ export const AddNewLicensePageView: FC<AddNewLicenseProps> = ({
 				<SettingsHeader>
 					<SettingsHeaderTitle>Add a license</SettingsHeaderTitle>
 					<SettingsHeaderDescription>
-						Get access to high availability, RBAC, quotas, and more.
+						{t("deployment.licenses.add.description")}
 					</SettingsHeaderDescription>
 				</SettingsHeader>
 
 				<Button asChild variant="outline">
 					<RouterLink to="/deployment/licenses">
 						<ChevronLeftIcon />
-						All Licenses
+						{t("deployment.licenses.all")}
 					</RouterLink>
 				</Button>
 			</Stack>
@@ -77,9 +80,9 @@ export const AddNewLicensePageView: FC<AddNewLicenseProps> = ({
 			<FileUpload
 				isUploading={isUploading}
 				onUpload={onUpload}
-				removeLabel="Remove File"
-				title="Upload Your License"
-				description="Select a text file that contains your license key."
+				removeLabel={t("common.removeFile")}
+				title={t("deployment.licenses.upload.title")}
+				description={t("deployment.licenses.upload.description")}
 			/>
 
 			<Stack className="pt-10">
@@ -99,13 +102,13 @@ export const AddNewLicensePageView: FC<AddNewLicenseProps> = ({
 					}}
 					button={
 						<Button type="submit" disabled={isSavingLicense}>
-							Upload License
+							{t("deployment.licenses.upload.action")}
 						</Button>
 					}
 				>
 					<TextField
 						name="licenseKey"
-						placeholder="Enter your license..."
+						placeholder={t("deployment.licenses.paste.placeholder")}
 						multiline
 						rows={3}
 						fullWidth

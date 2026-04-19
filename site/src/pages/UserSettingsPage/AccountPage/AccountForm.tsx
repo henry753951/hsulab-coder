@@ -7,6 +7,7 @@ import { ErrorAlert } from "#/components/Alert/ErrorAlert";
 import { Button } from "#/components/Button/Button";
 import { Form, FormFields } from "#/components/Form/Form";
 import { Spinner } from "#/components/Spinner/Spinner";
+import { useTranslation } from "#/i18n/I18nProvider";
 import {
 	getFormHelpers,
 	nameValidator,
@@ -38,6 +39,7 @@ export const AccountForm: FC<AccountFormProps> = ({
 	updateProfileError,
 	initialTouched,
 }) => {
+	const { t } = useTranslation();
 	const form = useFormik({
 		initialValues,
 		validationSchema,
@@ -53,7 +55,7 @@ export const AccountForm: FC<AccountFormProps> = ({
 					<ErrorAlert error={updateProfileError} />
 				)}
 
-				<TextField disabled fullWidth label="Email" value={email} />
+				<TextField disabled fullWidth label={t("common.email")} value={email} />
 				<TextField
 					{...getFieldHelpers("username")}
 					onChange={onChangeTrimmed(form)}
@@ -61,7 +63,7 @@ export const AccountForm: FC<AccountFormProps> = ({
 					autoComplete="username"
 					disabled={!editable}
 					fullWidth
-					label="Username"
+					label={t("common.username")}
 				/>
 				<TextField
 					{...getFieldHelpers("name")}
@@ -71,14 +73,16 @@ export const AccountForm: FC<AccountFormProps> = ({
 						e.target.value = e.target.value.trim();
 						form.handleChange(e);
 					}}
-					label="Name"
-					helperText='The human-readable name is optional and can be accessed in a template via the "data.coder_workspace_owner.me.full_name" property.'
+					label={t("common.name")}
+					helperText={t(
+						'The human-readable name is optional and can be accessed in a template via the "data.coder_workspace_owner.me.full_name" property.',
+					)}
 				/>
 
 				<div>
 					<Button disabled={isLoading} type="submit">
 						<Spinner loading={isLoading} />
-						Update account
+						{t("settings.account.update")}
 					</Button>
 				</div>
 			</FormFields>

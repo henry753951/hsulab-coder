@@ -17,12 +17,8 @@ import {
 	SelectValue,
 } from "#/components/Select/Select";
 import { Spinner } from "#/components/Spinner/Spinner";
+import { isLocale, LOCALE_LABELS, SUPPORTED_LOCALES } from "#/i18n";
 import { useTranslation } from "#/i18n/I18nProvider";
-import {
-	isLocale,
-	LOCALE_LABELS,
-	SUPPORTED_LOCALES,
-} from "#/i18n/translations";
 import { DEFAULT_THEME } from "#/theme";
 import {
 	DEFAULT_TERMINAL_FONT,
@@ -97,7 +93,38 @@ export const AppearanceForm: FC<AppearanceFormProps> = ({
 		<form>
 			{Boolean(error) && <ErrorAlert error={error} />}
 			{Boolean(localeError) && <ErrorAlert error={localeError} />}
-
+			<Section
+				title={
+					<div className="flex flex-row items-center gap-2">
+						<span id="language-select-label">
+							{t("appearance.language.title")}
+						</span>
+						<Spinner loading={isUpdatingLocale} size="sm" />
+					</div>
+				}
+				layout="fluid"
+				className="mb-12"
+			>
+				<Select
+					value={locale}
+					onValueChange={onChangeLocale}
+					disabled={isUpdatingLocale}
+				>
+					<SelectTrigger
+						aria-labelledby="language-select-label"
+						className="max-w-xs"
+					>
+						<SelectValue />
+					</SelectTrigger>
+					<SelectContent>
+						{SUPPORTED_LOCALES.map((supportedLocale) => (
+							<SelectItem key={supportedLocale} value={supportedLocale}>
+								{LOCALE_LABELS[supportedLocale]}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+			</Section>
 			<Section
 				title={
 					<div className="flex flex-row items-center gap-2">
@@ -139,7 +166,6 @@ export const AppearanceForm: FC<AppearanceFormProps> = ({
 					</div>
 				}
 				layout="fluid"
-				className="mb-12"
 			>
 				<RadioGroup
 					aria-labelledby="fonts-radio-buttons-group-label"
@@ -162,37 +188,6 @@ export const AppearanceForm: FC<AppearanceFormProps> = ({
 						</div>
 					))}
 				</RadioGroup>
-			</Section>
-			<Section
-				title={
-					<div className="flex flex-row items-center gap-2">
-						<span id="language-select-label">
-							{t("appearance.language.title")}
-						</span>
-						<Spinner loading={isUpdatingLocale} size="sm" />
-					</div>
-				}
-				layout="fluid"
-			>
-				<Select
-					value={locale}
-					onValueChange={onChangeLocale}
-					disabled={isUpdatingLocale}
-				>
-					<SelectTrigger
-						aria-labelledby="language-select-label"
-						className="max-w-xs"
-					>
-						<SelectValue />
-					</SelectTrigger>
-					<SelectContent>
-						{SUPPORTED_LOCALES.map((supportedLocale) => (
-							<SelectItem key={supportedLocale} value={supportedLocale}>
-								{LOCALE_LABELS[supportedLocale]}
-							</SelectItem>
-						))}
-					</SelectContent>
-				</Select>
 			</Section>
 		</form>
 	);

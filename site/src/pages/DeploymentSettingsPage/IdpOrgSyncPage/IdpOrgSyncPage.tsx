@@ -11,6 +11,7 @@ import { ChooseOne, Cond } from "#/components/Conditionals/ChooseOne";
 import { Link } from "#/components/Link/Link";
 import { Loader } from "#/components/Loader/Loader";
 import { PaywallPremium } from "#/components/Paywall/PaywallPremium";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDashboard } from "#/modules/dashboard/useDashboard";
 import { useFeatureVisibility } from "#/modules/dashboard/useFeatureVisibility";
 import { docs } from "#/utils/docs";
@@ -20,6 +21,7 @@ import { IdpOrgSyncPageView } from "./IdpOrgSyncPageView";
 
 const IdpOrgSyncPage: FC = () => {
 	const queryClient = useQueryClient();
+	const { t } = useTranslation();
 	// IdP sync does not have its own entitlement and is based on templace_rbac
 	const { template_rbac: isIdpSyncEnabled } = useFeatureVisibility();
 	const { organizations } = useDashboard();
@@ -48,11 +50,11 @@ const IdpOrgSyncPage: FC = () => {
 			toast.error(
 				getErrorMessage(
 					patchOrganizationSyncSettingsMutation.error,
-					"Error updating organization IdP sync settings.",
+					t("deployment.idpOrgSync.update.error"),
 				),
 			);
 		}
-	}, [patchOrganizationSyncSettingsMutation.error]);
+	}, [patchOrganizationSyncSettingsMutation.error, t]);
 
 	if (settingsQuery.isLoading) {
 		return <Loader />;
@@ -60,17 +62,16 @@ const IdpOrgSyncPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("Organization IdP Sync")}</title>
+			<title>{pageTitle(t("deployment.idpOrgSync.title"))}</title>
 
 			<div className="flex flex-col gap-12">
 				<header className="flex flex-row items-baseline justify-between">
 					<div className="flex flex-col gap-2">
-						<h1 className="text-3xl m-0">Organization IdP Sync</h1>
+						<h1 className="text-3xl m-0">{t("deployment.idpOrgSync.title")}</h1>
 						<p className="flex flex-row gap-1 text-sm text-content-secondary font-medium m-0">
-							Automatically assign users to an organization based on their IdP
-							claims.
+							{t("deployment.idpOrgSync.description")}
 							<Link href={docs("/admin/users/idp-sync#organization-sync")}>
-								View docs
+								{t("common.viewDocs")}
 							</Link>
 						</p>
 					</div>
@@ -79,8 +80,8 @@ const IdpOrgSyncPage: FC = () => {
 				<ChooseOne>
 					<Cond condition={!isIdpSyncEnabled}>
 						<PaywallPremium
-							message="IdP Organization Sync"
-							description="Configure organization mappings to synchronize claims in your auth provider to organizations within Coder. You need a Premium license to use this feature."
+							message={t("deployment.idpOrgSync.paywall.title")}
+							description={t("deployment.idpOrgSync.paywall.description")}
 							documentationLink={docs("/admin/users/idp-sync")}
 						/>
 					</Cond>
@@ -93,12 +94,12 @@ const IdpOrgSyncPage: FC = () => {
 							onSubmit={async (data) => {
 								try {
 									await patchOrganizationSyncSettingsMutation.mutateAsync(data);
-									toast.success("Organization sync settings updated.");
+									toast.success(t("deployment.idpOrgSync.update.success"));
 								} catch (error) {
 									toast.error(
 										getErrorMessage(
 											error,
-											"Failed to update organization IdP sync settings.",
+											t("deployment.idpOrgSync.update.failed"),
 										),
 										{
 											description: getErrorDetail(error),

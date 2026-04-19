@@ -19,6 +19,7 @@ import {
 	TooltipTrigger,
 } from "#/components/Tooltip/Tooltip";
 import { useClipboard } from "#/hooks/useClipboard";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { SupportIcon } from "../SupportIcon";
 
 interface UserDropdownContentProps {
@@ -35,6 +36,7 @@ export const UserDropdownContent: FC<UserDropdownContentProps> = ({
 	onSignOut,
 }) => {
 	const { showCopiedSuccess, copyToClipboard } = useClipboard();
+	const { t } = useTranslation();
 
 	return (
 		<>
@@ -53,18 +55,18 @@ export const UserDropdownContent: FC<UserDropdownContentProps> = ({
 			<DropdownMenuItem asChild>
 				<Link to="/install">
 					<MonitorDownIcon />
-					<span>Install CLI</span>
+					<span>{t("nav.installCli")}</span>
 				</Link>
 			</DropdownMenuItem>
 			<DropdownMenuItem asChild>
 				<Link to="/settings/account">
 					<CircleUserIcon />
-					<span>Account</span>
+					<span>{t("nav.account")}</span>
 				</Link>
 			</DropdownMenuItem>
 			<DropdownMenuItem onClick={onSignOut}>
 				<LogOutIcon />
-				<span>Sign Out</span>
+				<span>{t("nav.signOut")}</span>
 			</DropdownMenuItem>
 			{supportLinks && supportLinks.length > 0 && (
 				<>
@@ -94,7 +96,9 @@ export const UserDropdownContent: FC<UserDropdownContentProps> = ({
 						</a>
 					</DropdownMenuItem>
 				</TooltipTrigger>
-				<TooltipContent side="bottom">Browse the source code</TooltipContent>
+				<TooltipContent side="bottom">
+					{t("nav.browseSourceCode")}
+				</TooltipContent>
 			</Tooltip>
 			{buildInfo?.deployment_id && (
 				<Tooltip disableHoverableContent>
@@ -115,7 +119,7 @@ export const UserDropdownContent: FC<UserDropdownContentProps> = ({
 						</DropdownMenuItem>
 					</TooltipTrigger>
 					<TooltipContent side="bottom">
-						{showCopiedSuccess ? "Copied!" : "Copy deployment ID"}
+						{showCopiedSuccess ? t("nav.copied") : t("nav.copyDeploymentId")}
 					</TooltipContent>
 				</Tooltip>
 			)}

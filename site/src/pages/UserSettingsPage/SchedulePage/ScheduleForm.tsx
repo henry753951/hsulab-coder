@@ -13,6 +13,7 @@ import { Button } from "#/components/Button/Button";
 import { Form, FormFields } from "#/components/Form/Form";
 import { Spinner } from "#/components/Spinner/Spinner";
 import { Stack } from "#/components/Stack/Stack";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { getFormHelpers } from "#/utils/formUtils";
 import { quietHoursDisplay, timeToCron, validTime } from "#/utils/schedule";
 import { getPreferredTimezone, timeZones } from "#/utils/timeZones";
@@ -53,6 +54,7 @@ export const ScheduleForm: FC<ScheduleFormProps> = ({
 	onSubmit,
 	now,
 }) => {
+	const { t } = useTranslation();
 	// Update every 15 seconds to update the "Next occurrence" field.
 	const [, setTime] = useState<number>(Date.now());
 	useEffect(() => {
@@ -89,31 +91,29 @@ export const ScheduleForm: FC<ScheduleFormProps> = ({
 
 				{!initialValues.user_set && (
 					<Alert severity="info">
-						You are currently using the default quiet hours schedule, which
-						starts every day at <code>{initialValues.time}</code> in{" "}
-						<code>{initialValues.timezone}</code>.
+						{t("settings.schedule.defaultQuietHours", {
+							time: initialValues.time,
+							timezone: initialValues.timezone,
+						})}
 					</Alert>
 				)}
 
 				{!initialValues.user_can_set && (
-					<Alert severity="error">
-						Your administrator has disabled the ability to set a custom quiet
-						hours schedule.
-					</Alert>
+					<Alert severity="error">{t("settings.schedule.disabled")}</Alert>
 				)}
 
 				<Stack direction="row">
 					<TextField
 						{...getFieldHelpers("time")}
 						disabled={isLoading || !initialValues.user_can_set}
-						label="Start time"
+						label={t("settings.schedule.startTime")}
 						type="time"
 						fullWidth
 					/>
 					<TextField
 						{...getFieldHelpers("timezone")}
 						disabled={isLoading || !initialValues.user_can_set}
-						label="Timezone"
+						label={t("settings.schedule.timezone")}
 						select
 						fullWidth
 					>
@@ -128,7 +128,7 @@ export const ScheduleForm: FC<ScheduleFormProps> = ({
 				<TextField
 					disabled
 					fullWidth
-					label="Next occurrence"
+					label={t("settings.schedule.nextOccurrence")}
 					value={quietHoursDisplay(
 						browserLocale,
 						form.values.time,
@@ -143,7 +143,7 @@ export const ScheduleForm: FC<ScheduleFormProps> = ({
 						type="submit"
 					>
 						<Spinner loading={isLoading} />
-						Update schedule
+						{t("settings.schedule.update")}
 					</Button>
 				</div>
 			</FormFields>

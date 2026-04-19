@@ -6,6 +6,7 @@ import { API } from "#/api/api";
 import { getErrorDetail } from "#/api/errors";
 import { Button } from "#/components/Button/Button";
 import { Spinner } from "#/components/Spinner/Spinner";
+import { useTranslation } from "#/i18n/I18nProvider";
 
 type TroubleshootingProps = {
 	canEdit?: boolean;
@@ -14,11 +15,12 @@ type TroubleshootingProps = {
 export const Troubleshooting: FC<TroubleshootingProps> = ({
 	canEdit = true,
 }) => {
+	const { t } = useTranslation();
 	const { mutate: sendTestNotificationApi, isPending } = useMutation({
 		mutationFn: API.postTestNotification,
-		onSuccess: () => toast.success("Test notification sent."),
+		onSuccess: () => toast.success(t("deployment.notifications.test.success")),
 		onError: (error) =>
-			toast.error("Failed to send test notification.", {
+			toast.error(t("deployment.notifications.test.error"), {
 				description: getErrorDetail(error),
 			}),
 	});
@@ -34,7 +36,7 @@ export const Troubleshooting: FC<TroubleshootingProps> = ({
 					marginBottom: 16,
 				}}
 			>
-				Send a test notification to troubleshoot your notification settings.
+				{t("deployment.notifications.troubleshooting.description")}
 			</div>
 			<div>
 				<span>
@@ -47,7 +49,7 @@ export const Troubleshooting: FC<TroubleshootingProps> = ({
 						}}
 					>
 						<Spinner loading={isPending} />
-						Send notification
+						{t("deployment.notifications.troubleshooting.send")}
 					</Button>
 				</span>
 			</div>

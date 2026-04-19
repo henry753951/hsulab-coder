@@ -14,6 +14,7 @@ import {
 } from "#/components/Tooltip/Tooltip";
 import type { ProxyContextValue } from "#/contexts/ProxyContext";
 import { useEmbeddedMetadata } from "#/hooks/useEmbeddedMetadata";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDashboard } from "#/modules/dashboard/useDashboard";
 import { NotificationsInbox } from "#/modules/notifications/NotificationsInbox/NotificationsInbox";
 import { isDevBuild, isRcBuild } from "#/utils/buildInfo";
@@ -172,6 +173,7 @@ interface NavItemsProps {
 
 const NavItems: FC<NavItemsProps> = ({ className, user, canCreateChat }) => {
 	const location = useLocation();
+	const { t } = useTranslation();
 
 	return (
 		<nav className={cn("flex items-center gap-4 h-full", className)}>
@@ -184,7 +186,7 @@ const NavItems: FC<NavItemsProps> = ({ className, user, canCreateChat }) => {
 				}}
 				to="/workspaces"
 			>
-				Workspaces
+				{t("nav.workspaces")}
 			</NavLink>
 			<NavLink
 				className={({ isActive }) => {
@@ -192,7 +194,7 @@ const NavItems: FC<NavItemsProps> = ({ className, user, canCreateChat }) => {
 				}}
 				to="/templates"
 			>
-				Templates
+				{t("nav.templates")}
 			</NavLink>
 			<TasksNavItem user={user} />
 			<AgentsNavItem canCreateChat={canCreateChat} />
@@ -206,6 +208,7 @@ type TasksNavItemProps = {
 
 const TasksNavItem: FC<TasksNavItemProps> = ({ user }) => {
 	const { metadata } = useEmbeddedMetadata();
+	const { t } = useTranslation();
 	const canSeeTasks = Boolean(
 		metadata["tasks-tab-visible"].value ||
 			process.env.NODE_ENV === "development" ||
@@ -236,7 +239,7 @@ const TasksNavItem: FC<TasksNavItemProps> = ({ user }) => {
 				return cn(linkStyles.default, { [linkStyles.active]: isActive });
 			}}
 		>
-			Tasks
+			{t("nav.tasks")}
 			{idleCount > 0 && (
 				<Tooltip>
 					<TooltipTrigger asChild>
@@ -244,24 +247,31 @@ const TasksNavItem: FC<TasksNavItemProps> = ({ user }) => {
 							variant="info"
 							size="xs"
 							className="ml-2"
-							aria-label={idleTasksLabel(idleCount)}
+							aria-label={idleTasksLabel(idleCount, t)}
 						>
 							{idleCount}
 						</Badge>
 					</TooltipTrigger>
-					<TooltipContent>{idleTasksLabel(idleCount)}</TooltipContent>
+					<TooltipContent>{idleTasksLabel(idleCount, t)}</TooltipContent>
 				</Tooltip>
 			)}
 		</NavLink>
 	);
 };
 
-function idleTasksLabel(count: number) {
-	return `You have ${count} ${count === 1 ? "task" : "tasks"} waiting for input`;
+function idleTasksLabel(
+	count: number,
+	t: ReturnType<typeof useTranslation>["t"],
+) {
+	return t("nav.idleTasks", {
+		count,
+		taskLabel: t(count === 1 ? "nav.taskSingular" : "nav.taskPlural"),
+	});
 }
 
 const AgentsNavItem: FC<{ canCreateChat: boolean }> = ({ canCreateChat }) => {
 	const { experiments, buildInfo } = useDashboard();
+	const { t } = useTranslation();
 	const experimentEnabled =
 		experiments.includes("agents") || isDevBuild(buildInfo);
 
@@ -276,7 +286,7 @@ const AgentsNavItem: FC<{ canCreateChat: boolean }> = ({ canCreateChat }) => {
 			}}
 			to="/agents"
 		>
-			Agents
+			{t("nav.agents")}
 		</NavLink>
 	);
 };
@@ -293,6 +303,8 @@ interface SupportButtonProps {
 }
 
 const SupportButton: FC<SupportButtonProps> = ({ name, target, icon }) => {
+	const { t } = useTranslation();
+
 	return (
 		<Button asChild variant="outline">
 			<a
@@ -303,7 +315,7 @@ const SupportButton: FC<SupportButtonProps> = ({ name, target, icon }) => {
 			>
 				{icon && <SupportIcon icon={icon} className="text-content-secondary" />}
 				{name}
-				<span className="sr-only"> (link opens in new tab)</span>
+				<span className="sr-only">{t("nav.linkOpensNewTab")}</span>
 			</a>
 		</Button>
 	);

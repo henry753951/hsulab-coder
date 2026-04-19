@@ -23,6 +23,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "#/components/Tooltip/Tooltip";
+import { useTranslation } from "#/i18n/I18nProvider";
 import {
 	castNotificationMethod,
 	methodIcons,
@@ -46,6 +47,8 @@ export const NotificationEvents: FC<NotificationEventsProps> = ({
 	deploymentConfig,
 	canEdit = true,
 }) => {
+	const { t } = useTranslation();
+
 	// Webhook
 	const hasWebhookNotifications = Object.values(templatesByGroup)
 		.flat()
@@ -79,12 +82,12 @@ export const NotificationEvents: FC<NotificationEventsProps> = ({
 								rel="noreferrer"
 								href={docs("/admin/monitoring/notifications#webhook")}
 							>
-								Read the docs
+								{t("common.readDocs")}
 							</a>
 						</Button>
 					}
 				>
-					Webhook notifications are enabled, but not properly configured.
+					{t("deployment.notifications.webhookMisconfigured")}
 				</Alert>
 			)}
 
@@ -99,12 +102,12 @@ export const NotificationEvents: FC<NotificationEventsProps> = ({
 								rel="noreferrer"
 								href={docs("/admin/monitoring/notifications#smtp-email")}
 							>
-								Read the docs
+								{t("common.readDocs")}
 							</a>
 						</Button>
 					}
 				>
-					SMTP notifications are enabled but not properly configured.
+					{t("deployment.notifications.smtpMisconfigured")}
 				</Alert>
 			)}
 
@@ -164,6 +167,7 @@ const MethodToggleGroup: FC<MethodToggleGroupProps> = ({
 	templateId,
 	canEdit,
 }) => {
+	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 	const updateMethodMutation = useMutation(
 		updateNotificationTemplateMethod(templateId, queryClient),
@@ -175,7 +179,7 @@ const MethodToggleGroup: FC<MethodToggleGroupProps> = ({
 			value={value}
 			size="small"
 			disabled={!canEdit}
-			aria-label="Notification method"
+			aria-label={t("deployment.notifications.method")}
 			css={styles.toggleGroup}
 			onChange={async (_, method) => {
 				if (!method) {
@@ -185,10 +189,10 @@ const MethodToggleGroup: FC<MethodToggleGroupProps> = ({
 					await updateMethodMutation.mutateAsync({
 						method,
 					});
-					toast.success("Notification method updated.");
+					toast.success(t("deployment.notifications.method.updated"));
 				} catch (error) {
 					toast.error(
-						getErrorMessage(error, "Failed to update notification method."),
+						getErrorMessage(error, t("deployment.notifications.method.error")),
 						{
 							description: getErrorDetail(error),
 						},

@@ -4,10 +4,12 @@ import { toast } from "sonner";
 import { getErrorDetail, getErrorMessage } from "#/api/errors";
 import { regenerateUserSSHKey, userSSHKey } from "#/api/queries/sshKeys";
 import { ConfirmDialog } from "#/components/Dialogs/ConfirmDialog/ConfirmDialog";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { Section } from "../Section";
 import { SSHKeysPageView } from "./SSHKeysPageView";
 
 const SSHKeysPage: FC = () => {
+	const { t } = useTranslation();
 	const [isConfirmingRegeneration, setIsConfirmingRegeneration] =
 		useState(false);
 
@@ -19,7 +21,7 @@ const SSHKeysPage: FC = () => {
 
 	return (
 		<>
-			<Section title="SSH keys">
+			<Section title={t("settings.sshKeys.title")}>
 				<SSHKeysPageView
 					isLoading={userSSHKeyQuery.isLoading}
 					getSSHKeyError={userSSHKeyQuery.error}
@@ -33,17 +35,17 @@ const SSHKeysPage: FC = () => {
 				hideCancel={false}
 				open={isConfirmingRegeneration}
 				confirmLoading={regenerateSSHKeyMutation.isPending}
-				title="Regenerate SSH key?"
-				description="You will need to replace the public SSH key on services you use it with, and you'll need to rebuild existing workspaces."
-				confirmText="Confirm"
+				title={t("settings.sshKeys.regenerate.title")}
+				description={t("settings.sshKeys.regenerate.description")}
+				confirmText={t("common.confirm")}
 				onClose={() => setIsConfirmingRegeneration(false)}
 				onConfirm={async () => {
 					try {
 						await regenerateSSHKeyMutation.mutateAsync();
-						toast.success("SSH Key regenerated successfully.");
+						toast.success(t("settings.sshKeys.regenerate.success"));
 					} catch (error) {
 						toast.error(
-							getErrorMessage(error, "Failed to regenerate SSH key"),
+							getErrorMessage(error, t("settings.sshKeys.regenerate.error")),
 							{
 								description: getErrorDetail(error),
 							},

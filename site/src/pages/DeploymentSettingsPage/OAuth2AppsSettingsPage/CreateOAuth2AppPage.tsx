@@ -5,11 +5,13 @@ import { toast } from "sonner";
 import { getErrorDetail } from "#/api/errors";
 import { postApp } from "#/api/queries/oauth2";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import { CreateOAuth2AppPageView } from "./CreateOAuth2AppPageView";
 
 const CreateOAuth2AppPage: FC = () => {
 	const navigate = useNavigate();
+	const { t } = useTranslation();
 	const [searchParams] = useSearchParams();
 	const { permissions } = useAuthenticated();
 	const queryClient = useQueryClient();
@@ -24,7 +26,7 @@ const CreateOAuth2AppPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("New OAuth2 Application")}</title>
+			<title>{pageTitle(t("deployment.oauth2.new.pageTitle"))}</title>
 
 			<CreateOAuth2AppPageView
 				isUpdating={postAppMutation.isPending}
@@ -39,11 +41,17 @@ const CreateOAuth2AppPage: FC = () => {
 						},
 					});
 					toast.promise(mutation, {
-						loading: `Creating OAuth2 application "${req.name}"...`,
+						loading: t('Creating OAuth2 application "{appName}"...', {
+							appName: req.name,
+						}),
 						success: (app) =>
-							`OAuth2 application "${app.name}" created successfully.`,
+							t('OAuth2 application "{appName}" created successfully.', {
+								appName: app.name,
+							}),
 						error: (error) => ({
-							message: `Failed to create "${req.name}" OAuth2 application.`,
+							message: t('Failed to create "{appName}" OAuth2 application.', {
+								appName: req.name,
+							}),
 							description: getErrorDetail(error),
 						}),
 					});

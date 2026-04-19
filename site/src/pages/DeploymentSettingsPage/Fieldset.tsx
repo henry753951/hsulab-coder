@@ -7,6 +7,7 @@ interface FieldsetProps {
 	subtitle?: string | JSX.Element;
 	validation?: string | JSX.Element | false;
 	button?: JSX.Element | false;
+	submitLabel?: ReactNode;
 	onSubmit: FormEventHandler<HTMLFormElement>;
 	isSubmitting?: boolean;
 }
@@ -17,6 +18,7 @@ export const Fieldset: FC<FieldsetProps> = ({
 	children,
 	validation,
 	button,
+	submitLabel = "Submit",
 	onSubmit,
 	isSubmitting,
 }) => {
@@ -36,7 +38,7 @@ export const Fieldset: FC<FieldsetProps> = ({
 				<div className="text-content-secondary">{validation}</div>
 				{button || (
 					<Button type="submit" disabled={isSubmitting}>
-						Submit
+						{submitLabel}
 					</Button>
 				)}
 			</footer>

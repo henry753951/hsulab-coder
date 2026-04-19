@@ -4,6 +4,7 @@ import { groupsForUser } from "#/api/queries/groups";
 import { Stack } from "#/components/Stack/Stack";
 import { useAuthContext } from "#/contexts/auth/AuthProvider";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDashboard } from "#/modules/dashboard/useDashboard";
 import { Section } from "../Section";
 import { AccountForm } from "./AccountForm";
@@ -11,6 +12,7 @@ import { AccountUserGroups } from "./AccountUserGroups";
 
 const AccountPage: FC = () => {
 	const { permissions, user: me } = useAuthenticated();
+	const { t } = useTranslation();
 	const { updateProfile, updateProfileError, isUpdatingProfile } =
 		useAuthContext();
 	const { entitlements } = useDashboard();
@@ -23,7 +25,10 @@ const AccountPage: FC = () => {
 
 	return (
 		<Stack spacing={6}>
-			<Section title="Account" description="Update your account info">
+			<Section
+				title={t("settings.account.title")}
+				description={t("settings.account.description")}
+			>
 				<AccountForm
 					editable={permissions?.updateUsers ?? false}
 					email={me.email}

@@ -25,6 +25,7 @@ import {
 	TooltipTrigger,
 } from "#/components/Tooltip/Tooltip";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import {
 	castNotificationMethod,
 	isTaskNotification,
@@ -39,6 +40,7 @@ import { Section } from "../Section";
 
 const NotificationsPage: FC = () => {
 	const { user, permissions } = useAuthenticated();
+	const { t } = useTranslation();
 	const [
 		disabledPreferences,
 		systemTemplatesByGroup,
@@ -82,14 +84,14 @@ const NotificationsPage: FC = () => {
 		disableMutation
 			.mutateAsync(disabledId)
 			.then(() => {
-				toast.success("Notification has been disabled.");
+				toast.success(t("settings.notifications.disabled.success"));
 			})
 			.catch((error) => {
-				toast.error("Error disabling notification.", {
+				toast.error(t("settings.notifications.disabled.error"), {
 					description: getErrorDetail(error),
 				});
 			});
-	}, [searchParams.delete, disabledId, disableMutation]);
+	}, [searchParams.delete, disabledId, disableMutation, t]);
 
 	const ready =
 		disabledPreferences.data &&
@@ -109,11 +111,11 @@ const NotificationsPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("Notifications Settings")}</title>
+			<title>{pageTitle(t("deployment.notifications.pageTitle"))}</title>
 
 			<Section
-				title="Notifications"
-				description="Control which notifications you receive."
+				title={t("settings.notifications.title")}
+				description={t("settings.notifications.description")}
 				layout="fluid"
 			>
 				{ready ? (
@@ -150,12 +152,16 @@ const NotificationsPage: FC = () => {
 															{
 																onSuccess: () => {
 																	toast.success(
-																		"Notification preferences updated.",
+																		t(
+																			"settings.notifications.preferences.updated",
+																		),
 																	);
 																},
 																onError: (error) => {
 																	toast.error(
-																		"Error updating notification preferences.",
+																		t(
+																			"settings.notifications.preferences.error",
+																		),
 																		{
 																			description: getErrorDetail(error),
 																		},
@@ -200,12 +206,16 @@ const NotificationsPage: FC = () => {
 																		{
 																			onSuccess: () => {
 																				toast.success(
-																					"Notification preferences updated.",
+																					t(
+																						"settings.notifications.preferences.updated",
+																					),
 																				);
 																			},
 																			onError: (error) => {
 																				toast.error(
-																					"Error updating notification preferences.",
+																					t(
+																						"settings.notifications.preferences.error",
+																					),
 																					{
 																						description: getErrorDetail(error),
 																					},
@@ -244,7 +254,9 @@ const NotificationsPage: FC = () => {
 																/>
 															</TooltipTrigger>
 															<TooltipContent side="bottom">
-																Delivery via {label}
+																{t("settings.notifications.deliveryVia", {
+																	label,
+																})}
 															</TooltipContent>
 														</Tooltip>
 													</div>

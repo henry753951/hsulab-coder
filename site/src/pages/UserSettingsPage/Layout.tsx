@@ -3,15 +3,17 @@ import { Outlet } from "react-router";
 import { Loader } from "#/components/Loader/Loader";
 import { Margins } from "#/components/Margins/Margins";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import { Sidebar } from "./Sidebar";
 
 const Layout: FC = () => {
 	const { user: me } = useAuthenticated();
+	const { t } = useTranslation();
 
 	return (
 		<>
-			<title>{pageTitle("Settings")}</title>
+			<title>{pageTitle(t("common.settings"))}</title>
 
 			<Margins>
 				<div className="flex flex-row gap-12 py-12">

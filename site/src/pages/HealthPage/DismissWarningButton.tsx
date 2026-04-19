@@ -6,8 +6,10 @@ import type { HealthSection } from "#/api/typesGenerated";
 import { Button } from "#/components/Button/Button";
 import { Skeleton } from "#/components/Skeleton/Skeleton";
 import { Spinner } from "#/components/Spinner/Spinner";
+import { useTranslation } from "#/i18n/I18nProvider";
 
 export const DismissWarningButton = (props: { healthcheck: HealthSection }) => {
+	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 	const healthSettingsQuery = useQuery(healthSettings());
 	// They call the same mutation but are used in diff contexts so we don't want
@@ -37,13 +39,13 @@ export const DismissWarningButton = (props: { healthcheck: HealthSection }) => {
 					await enableMutation.mutateAsync({
 						dismissed_healthchecks: updatedSettings,
 					});
-					toast.success("Warnings enabled successfully.");
+					toast.success(t("health.warningsEnabled"));
 				}}
 			>
 				<Spinner loading={enableMutation.isPending}>
 					<BellOffIcon />
 				</Spinner>
-				Enable warnings
+				{t("health.enableWarnings")}
 			</Button>
 		);
 	}
@@ -57,13 +59,13 @@ export const DismissWarningButton = (props: { healthcheck: HealthSection }) => {
 				await dismissMutation.mutateAsync({
 					dismissed_healthchecks: updatedSettings,
 				});
-				toast.success("Dismissed warnings successfully.");
+				toast.success(t("health.warningsDismissed"));
 			}}
 		>
 			<Spinner loading={dismissMutation.isPending}>
 				<BellIcon />
 			</Spinner>
-			Dismiss warnings
+			{t("health.dismissWarnings")}
 		</Button>
 	);
 };

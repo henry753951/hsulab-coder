@@ -19,6 +19,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "#/components/Tooltip/Tooltip";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { cn } from "#/utils/cn";
 import { getLatencyColor } from "#/utils/latency";
 import { pageTitle } from "#/utils/page";
@@ -41,6 +42,7 @@ interface NodeCheckRow {
 }
 
 const DERPRegionPage: FC = () => {
+	const { t } = useTranslation();
 	const healthStatus = useOutletContext<HealthcheckReport>();
 	const params = useParams() as { regionId: string };
 	const regionId = Number(params.regionId);
@@ -57,7 +59,7 @@ const DERPRegionPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle(region.RegionName, "Health")}</title>
+			<title>{pageTitle(region.RegionName, t("health.title"))}</title>
 
 			<Header>
 				<hgroup>
@@ -66,7 +68,7 @@ const DERPRegionPage: FC = () => {
 						to="/health/derp"
 					>
 						<ChevronLeftIcon className="size-icon-xs align-middle mr-2" />
-						Back to DERP
+						{t("health.derp.backToDerp")}
 					</Link>
 					<HeaderTitle>
 						<HealthyDot severity={severity as HealthSeverity} />
@@ -97,7 +99,9 @@ const DERPRegionPage: FC = () => {
 									{region.RegionID}
 								</Pill>
 							</TooltipTrigger>
-							<TooltipContent side="bottom">Region ID</TooltipContent>
+							<TooltipContent side="bottom">
+								{t("health.derp.regionId")}
+							</TooltipContent>
 						</Tooltip>
 						<Tooltip>
 							<TooltipTrigger asChild>
@@ -105,17 +109,18 @@ const DERPRegionPage: FC = () => {
 									{region.RegionCode}
 								</Pill>
 							</TooltipTrigger>
-							<TooltipContent side="bottom">Region Code</TooltipContent>
+							<TooltipContent side="bottom">
+								{t("health.derp.regionCode")}
+							</TooltipContent>
 						</Tooltip>
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<BooleanPill value={region.EmbeddedRelay}>
-									Embedded Relay
+									{t("health.derp.embeddedRelay")}
 								</BooleanPill>
 							</TooltipTrigger>
 							<TooltipContent side="bottom">
-								Whether this region uses a relay server embedded in the Coder
-								deployment.
+								{t("health.derp.embeddedRelay.description")}
 							</TooltipContent>
 						</Tooltip>
 					</div>
@@ -138,26 +143,23 @@ const DERPRegionPage: FC = () => {
 					);
 					const checks: NodeCheckRow[] = [
 						{
-							label: "Exchange Messages",
-							description:
-								"Whether DERP clients can relay messages through this node.",
+							label: t("health.derp.exchangeMessages"),
+							description: t("health.derp.exchangeMessages.description"),
 							value: report.can_exchange_messages,
 						},
 						{
-							label: "Direct HTTP Upgrade",
-							description:
-								"Whether the connection used a direct HTTP upgrade instead of falling back to WebSocket. Fallback may indicate the DERP upgrade header is being blocked.",
+							label: t("health.derp.directHttpUpgrade"),
+							description: t("health.derp.directHttpUpgrade.description"),
 							value: !report.uses_websocket,
 						},
 						{
-							label: "STUN Enabled",
-							description: "Whether STUN is enabled on this node.",
+							label: t("health.derp.stunEnabled"),
+							description: t("health.derp.stunEnabled.description"),
 							value: report.stun.Enabled,
 						},
 						{
-							label: "STUN Reachable",
-							description:
-								"Whether this node responded to a STUN request successfully.",
+							label: t("health.derp.stunReachable"),
+							description: t("health.derp.stunReachable.description"),
 							value: report.stun.CanSTUN,
 						},
 					];
@@ -172,8 +174,14 @@ const DERPRegionPage: FC = () => {
 										{node.HostName}
 									</h4>
 									<div className="flex items-center gap-2 text-content-secondary text-xs leading-tight mt-2">
-										<span>DERP Port: {node.DERPPort ?? "None"}</span>
-										<span>STUN Port: {node.STUNPort ?? "None"}</span>
+										<span>
+											{t("health.derp.derpPort")}:{" "}
+											{node.DERPPort ?? t("health.derp.none")}
+										</span>
+										<span>
+											{t("health.derp.stunPort")}:{" "}
+											{node.STUNPort ?? t("health.derp.none")}
+										</span>
 									</div>
 								</div>
 
@@ -186,7 +194,9 @@ const DERPRegionPage: FC = () => {
 											{report.round_trip_ping_ms}ms
 										</Pill>
 									</TooltipTrigger>
-									<TooltipContent side="bottom">Round trip ping</TooltipContent>
+									<TooltipContent side="bottom">
+										{t("health.derp.roundTripPing")}
+									</TooltipContent>
 								</Tooltip>
 							</header>
 

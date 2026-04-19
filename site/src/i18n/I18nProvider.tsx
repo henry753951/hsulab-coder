@@ -1,3 +1,5 @@
+import dayjs from "dayjs";
+import "dayjs/locale/zh-tw";
 import {
 	createContext,
 	type FC,
@@ -13,17 +15,24 @@ import { useAuthContext } from "#/contexts/auth/AuthProvider";
 import {
 	DEFAULT_LOCALE,
 	detectBrowserLocale,
+	interpolate,
 	isLocale,
 	type TranslationKey,
+	type TranslationValues,
 	translations,
-} from "./translations";
+} from "./index";
 
 interface I18nContextValue {
 	locale: UserPreferenceLocale;
-	t: (key: TranslationKey) => string;
+	t: (key: TranslationKey, values?: TranslationValues) => string;
 }
 
 const I18nContext = createContext<I18nContextValue | undefined>(undefined);
+
+const fallbackI18nContext: I18nContextValue = {
+	locale: DEFAULT_LOCALE,
+	t: (key, values) => interpolate(translations[DEFAULT_LOCALE][key], values),
+};
 
 export const I18nProvider: FC<PropsWithChildren> = ({ children }) => {
 	const auth = useAuthContext();
@@ -41,13 +50,19 @@ export const I18nProvider: FC<PropsWithChildren> = ({ children }) => {
 
 	useEffect(() => {
 		document.documentElement.lang = locale;
+		dayjs.locale(locale === "zh-TW" ? "zh-tw" : "en");
 	}, [locale]);
 
 	const value = useMemo<I18nContextValue>(() => {
+		const translateKey = (key: TranslationKey, values?: TranslationValues) => {
+			const template =
+				translations[locale]?.[key] ?? translations[DEFAULT_LOCALE][key];
+			return interpolate(template, values);
+		};
+
 		return {
 			locale,
-			t: (key) =>
-				translations[locale]?.[key] ?? translations[DEFAULT_LOCALE][key],
+			t: translateKey,
 		};
 	}, [locale]);
 
@@ -57,9 +72,5 @@ export const I18nProvider: FC<PropsWithChildren> = ({ children }) => {
 export function useTranslation(): I18nContextValue {
 	const context = useContext(I18nContext);
 
-	if (!context) {
-		throw new Error("useTranslation must be used inside of <I18nProvider />");
-	}
-
-	return context;
+	return context ?? fallbackI18nContext;
 }

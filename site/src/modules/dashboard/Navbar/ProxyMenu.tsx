@@ -2,7 +2,6 @@ import { type FC, useState } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import type * as TypesGen from "#/api/typesGenerated";
-import { Abbr } from "#/components/Abbr/Abbr";
 import { ChevronDownIcon } from "#/components/AnimatedIcons/ChevronDown";
 import { Button } from "#/components/Button/Button";
 import {
@@ -18,6 +17,7 @@ import { Latency } from "#/components/Latency/Latency";
 import { Skeleton } from "#/components/Skeleton/Skeleton";
 import type { ProxyContextValue } from "#/contexts/ProxyContext";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { sortProxiesByLatency } from "./proxyUtils";
 
 interface ProxyMenuProps {
@@ -34,6 +34,7 @@ export const ProxyMenu: FC<ProxyMenuProps> = ({ proxyContextValue }) => {
 	const isLoadingLatencies = Object.keys(latencies).length === 0;
 	const isLoading = proxyContextValue.isLoading || isLoadingLatencies;
 	const { permissions } = useAuthenticated();
+	const { t } = useTranslation();
 
 	const proxyLatencyLoading = (proxy: TypesGen.Region): boolean => {
 		if (!refetchDate) {
@@ -74,7 +75,9 @@ export const ProxyMenu: FC<ProxyMenuProps> = ({ proxyContextValue }) => {
 			<DropdownMenuTrigger asChild>
 				<Button variant="outline" size="lg">
 					<span className="sr-only">
-						Latency for {selectedProxy?.display_name ?? "your region"}
+						{t("proxy.latencyForRegion", {
+							region: selectedProxy?.display_name ?? t("proxy.yourRegion"),
+						})}
 					</span>
 
 					{selectedProxy ? (
@@ -92,7 +95,7 @@ export const ProxyMenu: FC<ProxyMenuProps> = ({ proxyContextValue }) => {
 							/>
 						</>
 					) : (
-						"Select Proxy"
+						t("proxy.selectProxy")
 					)}
 
 					<ChevronDownIcon className="text-content-primary" />
@@ -105,15 +108,10 @@ export const ProxyMenu: FC<ProxyMenuProps> = ({ proxyContextValue }) => {
 						className="flex flex-col gap-1 items-start data-[disabled]:opacity-100"
 					>
 						<div className="text-content-primary font-semibold text-left">
-							Select a region nearest to you
+							{t("proxy.selectRegion")}
 						</div>
 						<div className="text-xs text-content-secondary leading-relaxed">
-							Workspace proxies improve terminal and web app connections.{" "}
-							<Abbr title="Command-Line Interface" pronunciation="initialism">
-								CLI
-							</Abbr>{" "}
-							connections are unaffected. If no region is selected, the primary
-							region will be used.
+							{t("proxy.description")}
 						</div>
 					</DropdownMenuItem>
 				)}
@@ -134,10 +132,11 @@ export const ProxyMenu: FC<ProxyMenuProps> = ({ proxyContextValue }) => {
 											e.preventDefault();
 											if (!proxy.healthy) {
 												toast.error(
-													`Failed to select proxy "${proxy.display_name}".`,
+													t("proxy.failedToSelectNamed", {
+														proxyName: proxy.display_name,
+													}),
 													{
-														description:
-															"Please select a healthy workspace proxy.",
+														description: t("proxy.selectHealthy"),
 													},
 												);
 												closeMenu();
@@ -177,7 +176,7 @@ export const ProxyMenu: FC<ProxyMenuProps> = ({ proxyContextValue }) => {
 				{Boolean(permissions.editWorkspaceProxies) && (
 					<DropdownMenuItem asChild>
 						<Link to="/deployment/workspace-proxies">
-							<span>Proxy settings</span>
+							<span>{t("proxy.settings")}</span>
 						</Link>
 					</DropdownMenuItem>
 				)}
@@ -189,7 +188,7 @@ export const ProxyMenu: FC<ProxyMenuProps> = ({ proxyContextValue }) => {
 						setRefetchDate(refetchDate);
 					}}
 				>
-					Refresh latencies
+					{t("proxy.refreshLatencies")}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

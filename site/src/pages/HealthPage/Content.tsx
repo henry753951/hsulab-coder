@@ -14,6 +14,7 @@ import {
 } from "react";
 import type { HealthCode, HealthSeverity } from "#/api/typesGenerated";
 import { Link } from "#/components/Link/Link";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { docs } from "#/utils/docs";
 import { healthyColor } from "./healthyColor";
 
@@ -201,6 +202,7 @@ type LogsProps = HTMLAttributes<HTMLDivElement> & { lines: readonly string[] };
 
 export const Logs: FC<LogsProps> = ({ lines, ...divProps }) => {
 	const theme = useTheme();
+	const { t } = useTranslation();
 
 	return (
 		<div
@@ -223,7 +225,7 @@ export const Logs: FC<LogsProps> = ({ lines, ...divProps }) => {
 			))}
 			{lines.length === 0 && (
 				<span css={{ color: theme.palette.text.secondary }}>
-					No logs available
+					{t("health.noLogsAvailable")}
 				</span>
 			)}
 		</div>
@@ -237,6 +239,8 @@ interface HealthMessageDocsLinkProps {
 export const HealthMessageDocsLink: FC<HealthMessageDocsLinkProps> = ({
 	code,
 }) => {
+	const { t } = useTranslation();
+
 	return (
 		<Link
 			href={docs(`/admin/monitoring/health-check#${code.toLocaleLowerCase()}`)}
@@ -244,7 +248,7 @@ export const HealthMessageDocsLink: FC<HealthMessageDocsLinkProps> = ({
 			rel="noreferrer"
 			className="mx-0"
 		>
-			Docs for {code}
+			{t("health.docsFor", { code })}
 		</Link>
 	);
 };

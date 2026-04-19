@@ -10,7 +10,7 @@ import type { UserPreferenceLocale } from "#/api/typesGenerated";
 import { ErrorAlert } from "#/components/Alert/ErrorAlert";
 import { Loader } from "#/components/Loader/Loader";
 import { useEmbeddedMetadata } from "#/hooks/useEmbeddedMetadata";
-import { DEFAULT_LOCALE } from "#/i18n/translations";
+import { DEFAULT_LOCALE } from "#/i18n";
 import { AppearanceForm } from "./AppearanceForm";
 
 const AppearancePage: FC = () => {

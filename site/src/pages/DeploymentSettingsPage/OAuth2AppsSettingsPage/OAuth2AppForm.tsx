@@ -4,6 +4,7 @@ import { isApiValidationError, mapApiErrorToFieldErrors } from "#/api/errors";
 import type * as TypesGen from "#/api/typesGenerated";
 import { Button } from "#/components/Button/Button";
 import { Spinner } from "#/components/Spinner/Spinner";
+import { useTranslation } from "#/i18n/I18nProvider";
 
 type OAuth2AppFormProps = {
 	app?: TypesGen.OAuth2ProviderApp;
@@ -32,6 +33,7 @@ export const OAuth2AppForm: FC<OAuth2AppFormProps> = ({
 	defaultValues,
 	disabled,
 }) => {
+	const { t } = useTranslation();
 	const apiValidationErrors = isApiValidationError(error)
 		? mapApiErrorToFieldErrors(error.response.data)
 		: undefined;
@@ -52,11 +54,12 @@ export const OAuth2AppForm: FC<OAuth2AppFormProps> = ({
 			<div className="flex flex-col gap-5">
 				<TextField
 					name="name"
-					label="Application name"
+					label={t("deployment.oauth2.form.applicationName")}
 					defaultValue={app?.name ?? defaultValues?.name}
 					error={Boolean(apiValidationErrors?.name)}
 					helperText={
-						apiValidationErrors?.name || "The name of your Coder app."
+						apiValidationErrors?.name ||
+						t("deployment.oauth2.form.applicationNameHelper")
 					}
 					disabled={disabled}
 					autoFocus
@@ -64,23 +67,24 @@ export const OAuth2AppForm: FC<OAuth2AppFormProps> = ({
 				/>
 				<TextField
 					name="callback_url"
-					label="Callback URL"
+					label={t("deployment.oauth2.form.callbackUrl")}
 					defaultValue={app?.callback_url ?? defaultValues?.callback_url}
 					error={Boolean(apiValidationErrors?.callback_url)}
 					helperText={
 						apiValidationErrors?.callback_url ||
-						"The full URL to redirect to after a user authorizes an installation."
+						t("deployment.oauth2.form.callbackUrlHelper")
 					}
 					disabled={disabled}
 					fullWidth
 				/>
 				<TextField
 					name="icon"
-					label="Application icon"
+					label={t("deployment.oauth2.form.applicationIcon")}
 					defaultValue={app?.icon ?? defaultValues?.icon}
 					error={Boolean(apiValidationErrors?.icon)}
 					helperText={
-						apiValidationErrors?.icon || "A full or relative URL to an icon."
+						apiValidationErrors?.icon ||
+						t("deployment.oauth2.form.applicationIconHelper")
 					}
 					disabled={disabled}
 					fullWidth
@@ -89,7 +93,9 @@ export const OAuth2AppForm: FC<OAuth2AppFormProps> = ({
 				<div className="flex flex-row gap-4">
 					<Button disabled={isUpdating || disabled} type="submit">
 						<Spinner loading={isUpdating} />
-						{app ? "Update application" : "Create application"}
+						{app
+							? t("deployment.oauth2.form.update")
+							: t("deployment.oauth2.form.create")}
 					</Button>
 					{actions}
 				</div>

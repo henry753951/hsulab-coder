@@ -17,6 +17,7 @@ import {
 	SidebarHeader,
 	SidebarNavItem,
 } from "#/components/Sidebar/Sidebar";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDashboard } from "#/modules/dashboard/useDashboard";
 import { isDevBuild } from "#/utils/buildInfo";
 
@@ -26,6 +27,7 @@ interface SidebarProps {
 
 export const Sidebar: FC<SidebarProps> = ({ user }) => {
 	const { entitlements, experiments, buildInfo } = useDashboard();
+	const { t } = useTranslation();
 	const showSchedulePage =
 		entitlements.features.advanced_template_scheduling.enabled;
 
@@ -37,35 +39,35 @@ export const Sidebar: FC<SidebarProps> = ({ user }) => {
 				subtitle={user.email}
 			/>
 			<SidebarNavItem href="account" icon={UserIcon}>
-				Account
+				{t("sidebar.settings.account")}
 			</SidebarNavItem>
 			<SidebarNavItem href="appearance" icon={BrushIcon}>
-				Appearance
+				{t("sidebar.settings.appearance")}
 			</SidebarNavItem>
 			<SidebarNavItem href="external-auth" icon={GitIcon}>
-				External Authentication
+				{t("sidebar.settings.externalAuthentication")}
 			</SidebarNavItem>
 			{(experiments.includes("oauth2") || isDevBuild(buildInfo)) && (
 				<SidebarNavItem href="oauth2-provider" icon={ShieldIcon}>
-					OAuth2 Applications
+					{t("sidebar.settings.oauth2Applications")}
 				</SidebarNavItem>
 			)}
 			{showSchedulePage && (
 				<SidebarNavItem href="schedule" icon={CalendarCogIcon}>
-					Schedule
+					{t("sidebar.settings.schedule")}
 				</SidebarNavItem>
 			)}
 			<SidebarNavItem href="security" icon={LockIcon}>
-				Security
+				{t("sidebar.settings.security")}
 			</SidebarNavItem>
 			<SidebarNavItem href="ssh-keys" icon={FingerprintIcon}>
-				SSH Keys
+				{t("sidebar.settings.sshKeys")}
 			</SidebarNavItem>
 			<SidebarNavItem href="tokens" icon={KeyIcon}>
-				Tokens
+				{t("sidebar.settings.tokens")}
 			</SidebarNavItem>
 			<SidebarNavItem href="notifications" icon={BellIcon}>
-				Notifications
+				{t("sidebar.settings.notifications")}
 			</SidebarNavItem>
 		</BaseSidebar>
 	);

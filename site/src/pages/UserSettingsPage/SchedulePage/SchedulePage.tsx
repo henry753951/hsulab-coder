@@ -9,11 +9,13 @@ import type { UserQuietHoursScheduleResponse } from "#/api/typesGenerated";
 import { ErrorAlert } from "#/components/Alert/ErrorAlert";
 import { Loader } from "#/components/Loader/Loader";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { Section } from "../Section";
 import { ScheduleForm } from "./ScheduleForm";
 
 const SchedulePage: FC = () => {
 	const { user: me } = useAuthenticated();
+	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 
 	const {
@@ -39,9 +41,9 @@ const SchedulePage: FC = () => {
 
 	return (
 		<Section
-			title="Quiet hours"
+			title={t("settings.schedule.title")}
 			layout="fluid"
-			description="Workspaces may be automatically updated during your quiet hours, as configured by your administrators."
+			description={t("settings.schedule.description")}
 		>
 			<ScheduleForm
 				isLoading={mutationLoading}
@@ -50,7 +52,7 @@ const SchedulePage: FC = () => {
 				onSubmit={(values) => {
 					onSubmit(values, {
 						onSuccess: () => {
-							toast.success("Schedule updated successfully.");
+							toast.success(t("settings.schedule.success"));
 						},
 					});
 				}}

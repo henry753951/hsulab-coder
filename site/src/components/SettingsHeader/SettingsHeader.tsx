@@ -2,6 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { SquareArrowOutUpRightIcon } from "lucide-react";
 import type { FC, PropsWithChildren, ReactNode } from "react";
 import { Button } from "#/components/Button/Button";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { cn } from "#/utils/cn";
 
 type SettingsHeaderProps = Readonly<
@@ -32,12 +33,14 @@ export const SettingsHeaderDocsLink: FC<SettingsHeaderDocsLinkProps> = ({
 	href,
 	children = "Read the docs",
 }) => {
+	const { t } = useTranslation();
+
 	return (
 		<Button asChild variant="outline">
 			<a href={href} target="_blank" rel="noreferrer">
 				<SquareArrowOutUpRightIcon />
 				{children}
-				<span className="sr-only"> (link opens in new tab)</span>
+				<span className="sr-only">{t("nav.linkOpensNewTab")}</span>
 			</a>
 		</Button>
 	);

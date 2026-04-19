@@ -16,6 +16,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "#/components/DropdownMenu/DropdownMenu";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { cn } from "#/utils/cn";
 import { AIGovernanceAddOnCard } from "./AIGovernanceAddOnCard";
 import {
@@ -40,6 +41,7 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 	onRemove,
 	isRemoving,
 }) => {
+	const { t } = useTranslation();
 	const [licenseIDMarkedForRemoval, setLicenseIDMarkedForRemoval] = useState<
 		number | undefined
 	>(undefined);
@@ -59,11 +61,11 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 	const aiGovernanceLimit =
 		license.claims.features?.ai_governance_user_limit ?? 0;
 
-	const licenseType = license.claims.trial
-		? "Trial"
+	const licenseTypeKey = license.claims.trial
+		? "deployment.licenses.type.trial"
 		: isPremium
-			? "Premium"
-			: "Enterprise";
+			? "deployment.premium.title"
+			: "deployment.licenses.type.enterprise";
 
 	const hasExplicitAiGovernanceAddOn = licenseShowsAiGovernanceAddOn(license);
 	// Overage/display checks only apply to licenses that are currently effective.
@@ -95,13 +97,13 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 			: isNotYetValid
 				? "text-content-warning"
 				: "text-content-success";
-	const statusText = isAiGovernanceAddOnExceeded
-		? "Add-on exceeded"
+	const statusKey = isAiGovernanceAddOnExceeded
+		? "deployment.licenses.status.addOnExceeded"
 		: isExpired
-			? "Expired"
+			? "deployment.licenses.status.expired"
 			: isNotYetValid
-				? "Not started"
-				: "Active";
+				? "deployment.licenses.status.notStarted"
+				: "deployment.licenses.status.active";
 	const hasCollapsibleContent = isPremium && hasExplicitAiGovernanceAddOn;
 	const headerContent = (
 		<>
@@ -113,28 +115,33 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 					#{license.id}
 				</span>
 				<span className="account-type text-base font-medium text-content-primary capitalize">
-					{licenseType}
+					{t(licenseTypeKey)}
 				</span>
 			</div>
 
 			<div className="ml-auto flex items-center gap-12 text-xs font-medium">
 				<div className="flex flex-col items-center">
-					<span className="text-content-secondary">Status</span>
-					<span className={statusClassName}>{statusText}</span>
+					<span className="text-content-secondary">{t("common.status")}</span>
+					<span className={statusClassName}>{t(statusKey)}</span>
 				</div>
 				<div className="flex flex-col items-center">
-					<span className="text-content-secondary">Users</span>
+					<span className="text-content-secondary">{t("common.users")}</span>
 					<span className="text-content-primary user-limit">
-						{userLimitActual} {` / ${currentUserLimit || "Unlimited"}`}
+						{userLimitActual}{" "}
+						{` / ${currentUserLimit || t("common.unlimited")}`}
 					</span>
 				</div>
 				{license.claims.nbf && (
 					<div className="flex flex-col items-center">
-						<span className="text-content-secondary">Valid From</span>
+						<span className="text-content-secondary">
+							{t("deployment.licenses.validFrom")}
+						</span>
 						<span
 							className={cn("license-valid-from", {
-								"text-content-warning": statusText === "Not started",
-								"text-content-primary": statusText !== "Not started",
+								"text-content-warning":
+									statusKey === "deployment.licenses.status.notStarted",
+								"text-content-primary":
+									statusKey !== "deployment.licenses.status.notStarted",
 							})}
 						>
 							{dayjs.unix(license.claims.nbf).format("MMMM D, YYYY")}
@@ -142,7 +149,9 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 					</div>
 				)}
 				<div className="flex flex-col items-center">
-					<span className="text-content-secondary">Valid Until</span>
+					<span className="text-content-secondary">
+						{t("deployment.licenses.validUntil")}
+					</span>
 					<span className="text-content-primary license-expires">
 						{dayjs.unix(license.claims.license_expires).format("MMMM D, YYYY")}
 					</span>
@@ -164,14 +173,14 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 				onCancel={() => setLicenseIDMarkedForRemoval(undefined)}
 				entity="license"
 				name={confirmationName}
-				label="ID of the license to remove"
-				title="Confirm license removal"
+				label={t("deployment.licenses.remove.idLabel")}
+				title={t("deployment.licenses.remove.confirmTitle")}
 				verb="Removing"
-				confirmText="Remove"
+				confirmText={t("common.remove")}
 				info={
 					isExpired
-						? "This license has already expired and is not providing any features. Removing it will not affect your current entitlements."
-						: "Removing this license will disable all Premium features. You can add a new license at any time."
+						? t("deployment.licenses.remove.expiredInfo")
+						: t("deployment.licenses.remove.activeInfo")
 				}
 				confirmLoading={isRemoving}
 			/>
@@ -204,7 +213,9 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 								className="size-[30px]"
 							>
 								<EllipsisVerticalIcon />
-								<span className="sr-only">Show license actions</span>
+								<span className="sr-only">
+									{t("deployment.licenses.actions.show")}
+								</span>
 							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end">
@@ -213,7 +224,7 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 								onClick={() => setLicenseIDMarkedForRemoval(license.id)}
 							>
 								<TrashIcon />
-								Remove&hellip;
+								{t("common.remove")}&hellip;
 							</DropdownMenuItem>
 						</DropdownMenuContent>
 					</DropdownMenu>
@@ -223,12 +234,12 @@ export const LicenseCard: FC<LicenseCardProps> = ({
 					{hasCollapsibleContent && (
 						<div className="border-0 border-t border-solid border-border bg-surface-primary px-4 py-4">
 							<div className="text-sm font-medium text-content-secondary">
-								Add-ons
+								{t("deployment.licenses.addOns")}
 							</div>
 							<div className="mt-3 flex flex-wrap gap-3">
 								<AIGovernanceAddOnCard
-									title="AI Governance"
-									unit="Seats"
+									title={t("deployment.aiGovernance.title")}
+									unit={t("deployment.licenses.seats")}
 									actual={aiGovernanceDisplayActual}
 									limit={aiGovernanceLimit}
 									isExceeded={isAiGovernanceAddOnExceeded}

@@ -15,6 +15,7 @@ import {
 	TableCell,
 	TableRow,
 } from "#/components/Table/Table";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import {
 	Header,
@@ -34,96 +35,94 @@ type BooleanKeys<T> = {
 }[keyof T];
 
 interface FlagInfo {
-	label: string;
-	description: string;
+	labelKey: Parameters<ReturnType<typeof useTranslation>["t"]>[0];
+	descriptionKey: Parameters<ReturnType<typeof useTranslation>["t"]>[0];
 	invert?: boolean;
 }
 
 const flagDescriptions: Record<BooleanKeys<NetcheckReport>, FlagInfo> = {
 	UDP: {
-		label: "UDP",
-		description: "Whether a UDP STUN round trip completed successfully.",
+		labelKey: "health.derp.udp",
+		descriptionKey: "health.derp.udp.description",
 	},
 	IPv6: {
-		label: "IPv6",
-		description: "Whether an IPv6 STUN round trip completed successfully.",
+		labelKey: "health.derp.ipv6",
+		descriptionKey: "health.derp.ipv6.description",
 	},
 	IPv4: {
-		label: "IPv4",
-		description: "Whether an IPv4 STUN round trip completed successfully.",
+		labelKey: "health.derp.ipv4",
+		descriptionKey: "health.derp.ipv4.description",
 	},
 	IPv6CanSend: {
-		label: "IPv6 Send",
-		description: "Whether this server can send IPv6 packets.",
+		labelKey: "health.derp.ipv6Send",
+		descriptionKey: "health.derp.ipv6Send.description",
 	},
 	IPv4CanSend: {
-		label: "IPv4 Send",
-		description: "Whether this server can send IPv4 packets.",
+		labelKey: "health.derp.ipv4Send",
+		descriptionKey: "health.derp.ipv4Send.description",
 	},
 	OSHasIPv6: {
-		label: "OS IPv6 Support",
-		description: "Whether the operating system supports IPv6.",
+		labelKey: "health.derp.osIpv6Support",
+		descriptionKey: "health.derp.osIpv6Support.description",
 	},
 	ICMPv4: {
-		label: "ICMP Ping",
-		description: "Whether an ICMPv4 round trip completed successfully.",
+		labelKey: "health.derp.icmpPing",
+		descriptionKey: "health.derp.icmpPing.description",
 	},
 	MappingVariesByDestIP: {
-		label: "No Symmetric NAT",
-		description:
-			"Whether STUN results are consistent across destinations. Symmetric NAT may degrade peer-to-peer connectivity.",
+		labelKey: "health.derp.noSymmetricNat",
+		descriptionKey: "health.derp.noSymmetricNat.description",
 		invert: true,
 	},
 	HairPinning: {
-		label: "NAT Hairpinning",
-		description:
-			"Whether the router supports communication between local devices through the public IP address.",
+		labelKey: "health.derp.natHairpinning",
+		descriptionKey: "health.derp.natHairpinning.description",
 	},
 	UPnP: {
-		label: "UPnP",
-		description: "Whether Universal Plug and Play was detected on the LAN.",
+		labelKey: "health.derp.upnp",
+		descriptionKey: "health.derp.upnp.description",
 	},
 	PMP: {
-		label: "NAT-PMP",
-		description: "Whether NAT Port Mapping Protocol was detected on the LAN.",
+		labelKey: "health.derp.natPmp",
+		descriptionKey: "health.derp.natPmp.description",
 	},
 	PCP: {
-		label: "PCP",
-		description: "Whether Port Control Protocol was detected on the LAN.",
+		labelKey: "health.derp.pcp",
+		descriptionKey: "health.derp.pcp.description",
 	},
 	CaptivePortal: {
-		label: "No Captive Portal",
-		description:
-			"Whether HTTP traffic is free from captive portal interception.",
+		labelKey: "health.derp.noCaptivePortal",
+		descriptionKey: "health.derp.noCaptivePortal.description",
 		invert: true,
 	},
 };
 
 interface FlagGroup {
-	title: string;
+	titleKey: Parameters<ReturnType<typeof useTranslation>["t"]>[0];
 	flags: BooleanKeys<NetcheckReport>[];
 }
 
 const flagGroups: FlagGroup[] = [
 	{
-		title: "Connectivity",
+		titleKey: "health.derp.connectivity",
 		flags: ["UDP", "IPv4", "IPv6", "ICMPv4", "CaptivePortal"],
 	},
 	{
-		title: "IPv6 Support",
+		titleKey: "health.derp.ipv6Support",
 		flags: ["OSHasIPv6", "IPv4CanSend", "IPv6CanSend"],
 	},
 	{
-		title: "NAT Traversal",
+		titleKey: "health.derp.natTraversal",
 		flags: ["MappingVariesByDestIP", "HairPinning"],
 	},
 	{
-		title: "Port Mapping",
+		titleKey: "health.derp.portMapping",
 		flags: ["UPnP", "PMP", "PCP"],
 	},
 ];
 
 const DERPPage: FC = () => {
+	const { t } = useTranslation();
 	const { derp } = useOutletContext<HealthcheckReport>();
 	const { netcheck, regions, netcheck_logs: logs } = derp;
 	const safeNetcheck = netcheck || ({} as NetcheckReport);
@@ -131,12 +130,12 @@ const DERPPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("DERP - Health")}</title>
+			<title>{pageTitle(t("health.section.derp"), t("health.title"))}</title>
 
 			<Header>
 				<HeaderTitle>
 					<HealthyDot severity={derp.severity as HealthSeverity} />
-					DERP
+					{t("health.section.derp")}
 				</HeaderTitle>
 				<DismissWarningButton healthcheck="DERP" />
 			</Header>
@@ -156,11 +155,11 @@ const DERPPage: FC = () => {
 				})}
 
 				<section>
-					<SectionLabel>Network Checks</SectionLabel>
+					<SectionLabel>{t("health.derp.networkChecks")}</SectionLabel>
 					{flagGroups.map((group) => (
-						<div key={group.title} className="mb-6">
+						<div key={group.titleKey} className="mb-6">
 							<h5 className="text-xs uppercase tracking-wide text-content-secondary m-0 mb-2">
-								{group.title}
+								{t(group.titleKey)}
 							</h5>
 							<Table>
 								<TableBody>
@@ -178,10 +177,10 @@ const DERPPage: FC = () => {
 												/>
 											</TableCell>
 											<TableCell className="font-medium whitespace-nowrap w-36">
-												{flagDescriptions[flag].label}
+												{t(flagDescriptions[flag].labelKey)}
 											</TableCell>
 											<TableCell className="text-content-secondary">
-												{flagDescriptions[flag].description}
+												{t(flagDescriptions[flag].descriptionKey)}
 											</TableCell>
 										</TableRow>
 									))}
@@ -192,7 +191,7 @@ const DERPPage: FC = () => {
 				</section>
 
 				<section>
-					<SectionLabel>Regions</SectionLabel>
+					<SectionLabel>{t("health.derp.regions")}</SectionLabel>
 					<div className="flex flex-wrap gap-3">
 						{Object.values(regions ?? {})
 							.filter((region) => {
@@ -228,7 +227,7 @@ const DERPPage: FC = () => {
 					</div>
 				</section>
 				<section>
-					<SectionLabel>Logs</SectionLabel>
+					<SectionLabel>{t("health.derp.logs")}</SectionLabel>
 					<Logs
 						lines={logs}
 						className="rounded-lg border border-solid border-border text-content-secondary"

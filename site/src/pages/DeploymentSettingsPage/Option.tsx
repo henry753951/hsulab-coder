@@ -2,6 +2,7 @@ import { css, type Interpolation, type Theme, useTheme } from "@emotion/react";
 import { WrenchIcon } from "lucide-react";
 import type { FC, HTMLAttributes, PropsWithChildren } from "react";
 import { DisabledBadge, EnabledBadge } from "#/components/Badges/Badges";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { MONOSPACE_FONT_FAMILY } from "#/theme/constants";
 
 export const OptionName: FC<PropsWithChildren> = ({ children }) => {
@@ -23,6 +24,7 @@ interface OptionValueProps {
 export const OptionValue: FC<OptionValueProps> = (props) => {
 	const { children: value } = props;
 	const theme = useTheme();
+	const { t } = useTranslation();
 
 	if (typeof value === "boolean") {
 		return (
@@ -43,7 +45,7 @@ export const OptionValue: FC<OptionValueProps> = (props) => {
 	if (!value || value.length === 0) {
 		return (
 			<span css={styles.option} className="option-value-empty">
-				Not set
+				{t("health.notSet")}
 			</span>
 		);
 	}

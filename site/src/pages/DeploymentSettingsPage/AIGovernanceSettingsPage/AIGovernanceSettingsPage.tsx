@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDashboard } from "#/modules/dashboard/useDashboard";
 import { useDeploymentConfig } from "#/modules/management/DeploymentConfigProvider";
 import { pageTitle } from "#/utils/page";
@@ -6,6 +7,7 @@ import { AIGovernanceSettingsPageView } from "./AIGovernanceSettingsPageView";
 
 const AIGovernanceSettingsPage: FC = () => {
 	const { deploymentConfig } = useDeploymentConfig();
+	const { t } = useTranslation();
 	const { entitlements } = useDashboard();
 	const isAiBridgeEntitled =
 		entitlements.features.aibridge.entitlement === "entitled" ||
@@ -14,7 +16,7 @@ const AIGovernanceSettingsPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("AI Governance Settings")}</title>
+			<title>{pageTitle(t("deployment.aiGovernance.pageTitle"))}</title>
 
 			<AIGovernanceSettingsPageView
 				options={deploymentConfig.options}

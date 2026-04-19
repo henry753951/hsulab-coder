@@ -23,6 +23,7 @@ import {
 } from "#/components/Table/Table";
 import { TableLoader } from "#/components/TableLoader/TableLoader";
 import { useClickableTableRow } from "#/hooks/useClickableTableRow";
+import { useTranslation } from "#/i18n/I18nProvider";
 
 type OAuth2AppsSettingsProps = {
 	apps?: TypesGen.OAuth2ProviderApp[];
@@ -37,6 +38,8 @@ const OAuth2AppsSettingsPageView: FC<OAuth2AppsSettingsProps> = ({
 	error,
 	canCreateApp,
 }) => {
+	const { t } = useTranslation();
+
 	return (
 		<>
 			<Stack
@@ -48,7 +51,7 @@ const OAuth2AppsSettingsPageView: FC<OAuth2AppsSettingsProps> = ({
 					<SettingsHeader>
 						<SettingsHeaderTitle>OAuth2 Applications</SettingsHeaderTitle>
 						<SettingsHeaderDescription>
-							Configure applications to use Coder as an OAuth2 provider.
+							{t("deployment.oauth2.description")}
 						</SettingsHeaderDescription>
 					</SettingsHeader>
 				</div>
@@ -57,7 +60,7 @@ const OAuth2AppsSettingsPageView: FC<OAuth2AppsSettingsProps> = ({
 					<Button variant="outline" asChild>
 						<Link to="/deployment/oauth2-provider/apps/add">
 							<PlusIcon />
-							Add application
+							{t("deployment.oauth2.add.action")}
 						</Link>
 					</Button>
 				)}
@@ -68,7 +71,7 @@ const OAuth2AppsSettingsPageView: FC<OAuth2AppsSettingsProps> = ({
 			<Table className="mt-8">
 				<TableHeader>
 					<TableRow>
-						<TableHead>Name</TableHead>
+						<TableHead>{t("common.name")}</TableHead>
 						<TableHead className="w-[1%]" />
 					</TableRow>
 				</TableHeader>
@@ -81,7 +84,7 @@ const OAuth2AppsSettingsPageView: FC<OAuth2AppsSettingsProps> = ({
 						<TableRow>
 							<TableCell colSpan={999}>
 								<div className="text-center">
-									No OAuth2 applications have been configured.
+									{t("deployment.oauth2.empty")}
 								</div>
 							</TableCell>
 						</TableRow>

@@ -24,6 +24,7 @@ import {
 } from "#/components/DropdownMenu/DropdownMenu";
 import { Latency } from "#/components/Latency/Latency";
 import type { ProxyContextValue } from "#/contexts/ProxyContext";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { cn } from "#/utils/cn";
 import { sortProxiesByLatency } from "./proxyUtils";
 
@@ -59,6 +60,7 @@ export const MobileMenu: FC<MobileMenuProps> = ({
 }) => {
 	const [open, setOpen] = useState(isDefaultOpen);
 	const hasSomePermission = Object.values(permissions).some((p) => p);
+	const { t } = useTranslation();
 
 	return (
 		<DropdownMenu open={open} onOpenChange={setOpen}>
@@ -67,7 +69,7 @@ export const MobileMenu: FC<MobileMenuProps> = ({
 			)}
 			<DropdownMenuTrigger asChild>
 				<Button
-					aria-label={open ? "Close menu" : "Open menu"}
+					aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
 					size="icon-lg"
 					variant="subtle"
 				>
@@ -102,6 +104,7 @@ type ProxySettingsSubProps = {
 };
 
 const ProxySettingsSub: FC<ProxySettingsSubProps> = ({ proxyContextValue }) => {
+	const { t } = useTranslation();
 	const selectedProxy = proxyContextValue?.proxy.proxy;
 	const latency = selectedProxy
 		? proxyContextValue?.proxyLatencies[selectedProxy?.id]
@@ -122,7 +125,7 @@ const ProxySettingsSub: FC<ProxySettingsSubProps> = ({ proxyContextValue }) => {
 						setOpen((prev) => !prev);
 					}}
 				>
-					Workspace proxy settings:
+					{t("proxy.workspaceProxySettings")}
 					<span className="leading-none flex items-center gap-1">
 						<img
 							className="w-4 h-4"
@@ -151,8 +154,8 @@ const ProxySettingsSub: FC<ProxySettingsSubProps> = ({ proxyContextValue }) => {
 									e.preventDefault();
 
 									if (!p.healthy) {
-										toast.error("Failed to select proxy.", {
-											description: "Please select a healthy workspace proxy.",
+										toast.error(t("proxy.failedToSelect"), {
+											description: t("proxy.selectHealthy"),
 										});
 										return;
 									}
@@ -176,7 +179,7 @@ const ProxySettingsSub: FC<ProxySettingsSubProps> = ({ proxyContextValue }) => {
 					asChild
 					className={cn(itemStyles.default, itemStyles.sub)}
 				>
-					<Link to="/deployment/workspace-proxies">Proxy settings</Link>
+					<Link to="/deployment/workspace-proxies">{t("proxy.settings")}</Link>
 				</DropdownMenuItem>
 				<DropdownMenuItem
 					className={cn(itemStyles.default, itemStyles.sub)}
@@ -184,7 +187,7 @@ const ProxySettingsSub: FC<ProxySettingsSubProps> = ({ proxyContextValue }) => {
 						proxyContextValue.refetchProxyLatencies();
 					}}
 				>
-					Refresh latencies
+					{t("proxy.refreshLatencies")}
 				</DropdownMenuItem>
 			</CollapsibleContent>
 		</Collapsible>
@@ -199,6 +202,7 @@ const AdminSettingsSub: FC<MobileMenuPermissions> = ({
 	canViewHealth,
 }) => {
 	const [open, setOpen] = useState(false);
+	const { t } = useTranslation();
 
 	return (
 		<Collapsible open={open} onOpenChange={setOpen}>
@@ -210,7 +214,7 @@ const AdminSettingsSub: FC<MobileMenuPermissions> = ({
 						setOpen((prev) => !prev);
 					}}
 				>
-					Admin settings
+					{t("nav.adminSettings")}
 					<ChevronRightIcon
 						className={cn("ml-auto", open ? "rotate-90" : "")}
 					/>
@@ -222,7 +226,7 @@ const AdminSettingsSub: FC<MobileMenuPermissions> = ({
 						asChild
 						className={cn(itemStyles.default, itemStyles.sub)}
 					>
-						<Link to="/deployment">Deployment</Link>
+						<Link to="/deployment">{t("nav.deployment")}</Link>
 					</DropdownMenuItem>
 				)}
 				{canViewOrganizations && (
@@ -230,7 +234,7 @@ const AdminSettingsSub: FC<MobileMenuPermissions> = ({
 						asChild
 						className={cn(itemStyles.default, itemStyles.sub)}
 					>
-						<Link to="/organizations">Organizations</Link>
+						<Link to="/organizations">{t("nav.organizations")}</Link>
 					</DropdownMenuItem>
 				)}
 				{canViewAuditLog && (
@@ -238,7 +242,7 @@ const AdminSettingsSub: FC<MobileMenuPermissions> = ({
 						asChild
 						className={cn(itemStyles.default, itemStyles.sub)}
 					>
-						<Link to="/audit">Audit logs</Link>
+						<Link to="/audit">{t("nav.auditLogs")}</Link>
 					</DropdownMenuItem>
 				)}
 				{canViewConnectionLog && (
@@ -246,7 +250,7 @@ const AdminSettingsSub: FC<MobileMenuPermissions> = ({
 						asChild
 						className={cn(itemStyles.default, itemStyles.sub)}
 					>
-						<Link to="/connectionlog">Connection logs</Link>
+						<Link to="/connectionlog">{t("nav.connectionLogs")}</Link>
 					</DropdownMenuItem>
 				)}
 				{canViewHealth && (
@@ -254,7 +258,7 @@ const AdminSettingsSub: FC<MobileMenuPermissions> = ({
 						asChild
 						className={cn(itemStyles.default, itemStyles.sub)}
 					>
-						<Link to="/health">Healthcheck</Link>
+						<Link to="/health">{t("nav.healthcheck")}</Link>
 					</DropdownMenuItem>
 				)}
 			</CollapsibleContent>
@@ -274,6 +278,7 @@ const UserSettingsSub: FC<UserSettingsSubProps> = ({
 	onSignOut,
 }) => {
 	const [open, setOpen] = useState(false);
+	const { t } = useTranslation();
 
 	return (
 		<Collapsible open={open} onOpenChange={setOpen}>
@@ -289,7 +294,7 @@ const UserSettingsSub: FC<UserSettingsSubProps> = ({
 						src={user?.avatar_url}
 						fallback={user?.name || user?.username}
 					/>
-					User settings
+					{t("nav.userSettings")}
 					<ChevronRightIcon
 						className={cn("ml-auto", open ? "rotate-90" : "")}
 					/>
@@ -300,13 +305,13 @@ const UserSettingsSub: FC<UserSettingsSubProps> = ({
 					asChild
 					className={cn(itemStyles.default, itemStyles.sub)}
 				>
-					<Link to="/settings/account">Account</Link>
+					<Link to="/settings/account">{t("nav.account")}</Link>
 				</DropdownMenuItem>
 				<DropdownMenuItem
 					className={cn(itemStyles.default, itemStyles.sub)}
 					onClick={onSignOut}
 				>
-					Sign out
+					{t("nav.signOut")}
 				</DropdownMenuItem>
 				{supportLinks && (
 					<>

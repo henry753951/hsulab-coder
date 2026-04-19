@@ -6,6 +6,7 @@ import {
 	SettingsSidebarNavItem as SidebarNavItem,
 } from "#/components/Sidebar/Sidebar";
 import { Stack } from "#/components/Stack/Stack";
+import { useTranslation } from "#/i18n/I18nProvider";
 import type { Permissions } from "#/modules/permissions";
 import { isDevBuild } from "#/utils/buildInfo";
 
@@ -29,81 +30,96 @@ export const DeploymentSidebarView: FC<DeploymentSidebarViewProps> = ({
 	experiments,
 	buildInfo,
 }) => {
+	const { t } = useTranslation();
+
 	return (
 		<BaseSidebar>
 			<div className="flex flex-col gap-1">
 				{permissions.viewDeploymentConfig && (
-					<SidebarNavItem href="/deployment/overview">Overview</SidebarNavItem>
+					<SidebarNavItem href="/deployment/overview">
+						{t("sidebar.deployment.overview")}
+					</SidebarNavItem>
 				)}
 				{permissions.viewAllLicenses && (
-					<SidebarNavItem href="/deployment/licenses">Licenses</SidebarNavItem>
+					<SidebarNavItem href="/deployment/licenses">
+						{t("sidebar.deployment.licenses")}
+					</SidebarNavItem>
 				)}
 				{permissions.editDeploymentConfig && (
 					<SidebarNavItem href="/deployment/appearance">
-						Appearance
+						{t("sidebar.deployment.appearance")}
 					</SidebarNavItem>
 				)}
 				{permissions.viewDeploymentConfig && (
 					<SidebarNavItem href="/deployment/userauth">
-						User Authentication
+						{t("sidebar.deployment.userAuthentication")}
 					</SidebarNavItem>
 				)}
 				{permissions.viewDeploymentConfig && (
 					<SidebarNavItem href="/deployment/external-auth">
-						External Authentication
+						{t("sidebar.deployment.externalAuthentication")}
 					</SidebarNavItem>
 				)}
 				{permissions.viewDeploymentConfig &&
 					(experiments.includes("oauth2") || isDevBuild(buildInfo)) && (
 						<SidebarNavItem href="/deployment/oauth2-provider/apps">
-							OAuth2 Applications
+							{t("sidebar.deployment.oauth2Applications")}
 						</SidebarNavItem>
 					)}
 				{permissions.viewDeploymentConfig && (
-					<SidebarNavItem href="/deployment/network">Network</SidebarNavItem>
+					<SidebarNavItem href="/deployment/network">
+						{t("sidebar.deployment.network")}
+					</SidebarNavItem>
 				)}
 				{permissions.readWorkspaceProxies && (
 					<SidebarNavItem href="/deployment/workspace-proxies">
-						Workspace Proxies
+						{t("sidebar.deployment.workspaceProxies")}
 					</SidebarNavItem>
 				)}
 				{permissions.viewDeploymentConfig && (
-					<SidebarNavItem href="/deployment/security">Security</SidebarNavItem>
+					<SidebarNavItem href="/deployment/security">
+						{t("sidebar.deployment.security")}
+					</SidebarNavItem>
 				)}
 				{permissions.viewDeploymentConfig && (
 					<SidebarNavItem href="/deployment/observability">
-						Observability
+						{t("sidebar.deployment.observability")}
 					</SidebarNavItem>
 				)}
 				{permissions.viewDeploymentConfig && (
 					<SidebarNavItem href="/deployment/ai-governance">
-						AI Governance
+						{t("sidebar.deployment.aiGovernance")}
 					</SidebarNavItem>
 				)}
 				{permissions.viewAllUsers && (
-					<SidebarNavItem href="/deployment/users">Users</SidebarNavItem>
+					<SidebarNavItem href="/deployment/users">
+						{t("sidebar.deployment.users")}
+					</SidebarNavItem>
 				)}
 				{permissions.viewAnyGroup && (
 					<SidebarNavItem href="/deployment/groups">
 						<Stack direction="row" alignItems="center" spacing={0.5}>
-							Groups {showOrganizations && <ArrowUpRight size={16} />}
+							{t("sidebar.deployment.groups")}{" "}
+							{showOrganizations && <ArrowUpRight size={16} />}
 						</Stack>
 					</SidebarNavItem>
 				)}
 				{permissions.viewOrganizationIDPSyncSettings && (
 					<SidebarNavItem href="/deployment/idp-org-sync">
-						IdP Organization Sync
+						{t("sidebar.deployment.idpOrganizationSync")}
 					</SidebarNavItem>
 				)}
 				{permissions.viewNotificationTemplate && (
 					<SidebarNavItem href="/deployment/notifications">
 						<div className="flex flex-row items-center gap-2">
-							<span>Notifications</span>
+							<span>{t("sidebar.deployment.notifications")}</span>
 						</div>
 					</SidebarNavItem>
 				)}
 				{!hasPremiumLicense && (
-					<SidebarNavItem href="/deployment/premium">Premium</SidebarNavItem>
+					<SidebarNavItem href="/deployment/premium">
+						{t("sidebar.deployment.premium")}
+					</SidebarNavItem>
 				)}
 			</div>
 		</BaseSidebar>

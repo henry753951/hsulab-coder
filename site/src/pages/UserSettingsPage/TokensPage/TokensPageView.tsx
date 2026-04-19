@@ -18,13 +18,14 @@ import {
 } from "#/components/Table/Table";
 import { TableEmpty } from "#/components/TableEmpty/TableEmpty";
 import { TableLoader } from "#/components/TableLoader/TableLoader";
+import { useTranslation } from "#/i18n/I18nProvider";
 
 dayjs.extend(relativeTime);
 
 const lastUsedOrNever = (lastUsed: string) => {
 	const t = dayjs(lastUsed);
 	const now = dayjs();
-	return now.isBefore(t.add(100, "year")) ? t.fromNow() : "Never";
+	return now.isBefore(t.add(100, "year")) ? t.fromNow() : undefined;
 };
 
 interface TokensPageViewProps {
@@ -46,6 +47,7 @@ export const TokensPageView: FC<TokensPageViewProps> = ({
 	deleteTokenError,
 }) => {
 	const theme = useTheme();
+	const { t } = useTranslation();
 
 	return (
 		<Stack>
@@ -55,11 +57,11 @@ export const TokensPageView: FC<TokensPageViewProps> = ({
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead className="w-1/5">ID</TableHead>
-						<TableHead className="w-1/5">Name</TableHead>
-						<TableHead className="w-1/5">Last Used</TableHead>
-						<TableHead className="w-1/5">Expires At</TableHead>
-						<TableHead className="w-1/5">Created At</TableHead>
+						<TableHead className="w-1/5">{t("common.id")}</TableHead>
+						<TableHead className="w-1/5">{t("common.name")}</TableHead>
+						<TableHead className="w-1/5">{t("common.lastUsed")}</TableHead>
+						<TableHead className="w-1/5">{t("common.expiresAt")}</TableHead>
+						<TableHead className="w-1/5">{t("common.createdAt")}</TableHead>
 						<TableHead className="w-[1%]" />
 					</TableRow>
 				</TableHeader>
@@ -69,7 +71,7 @@ export const TokensPageView: FC<TokensPageViewProps> = ({
 							<TableLoader />
 						</Cond>
 						<Cond condition={hasLoaded && (!tokens || tokens.length === 0)}>
-							<TableEmpty message="No tokens found" />
+							<TableEmpty message={t("settings.tokens.empty")} />
 						</Cond>
 						<Cond>
 							{tokens?.map((token) => {
@@ -91,7 +93,9 @@ export const TokensPageView: FC<TokensPageViewProps> = ({
 											</span>
 										</TableCell>
 
-										<TableCell>{lastUsedOrNever(token.last_used)}</TableCell>
+										<TableCell>
+											{lastUsedOrNever(token.last_used) ?? t("common.never")}
+										</TableCell>
 
 										<TableCell>
 											<span
@@ -116,7 +120,7 @@ export const TokensPageView: FC<TokensPageViewProps> = ({
 													}}
 													size="icon"
 													variant="destructive"
-													aria-label="Delete token"
+													aria-label={t("settings.tokens.delete.ariaLabel")}
 												>
 													<TrashIcon className="size-icon-sm" />
 												</Button>

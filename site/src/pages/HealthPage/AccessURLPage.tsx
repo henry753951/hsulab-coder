@@ -1,6 +1,7 @@
 import { useOutletContext } from "react-router";
 import type { HealthcheckReport } from "#/api/typesGenerated";
 import { Alert } from "#/components/Alert/Alert";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import {
 	GridData,
@@ -15,17 +16,20 @@ import {
 import { DismissWarningButton } from "./DismissWarningButton";
 
 const AccessURLPage = () => {
+	const { t } = useTranslation();
 	const healthStatus = useOutletContext<HealthcheckReport>();
 	const accessUrl = healthStatus.access_url;
 
 	return (
 		<>
-			<title>{pageTitle("Access URL - Health")}</title>
+			<title>
+				{pageTitle(t("health.section.accessUrl"), t("health.title"))}
+			</title>
 
 			<Header>
 				<HeaderTitle>
 					<HealthyDot severity={accessUrl.severity} />
-					Access URL
+					{t("health.section.accessUrl")}
 				</HeaderTitle>
 				<DismissWarningButton healthcheck="AccessURL" />
 			</Header>
@@ -47,16 +51,18 @@ const AccessURLPage = () => {
 				})}
 
 				<GridData>
-					<GridDataLabel>Severity</GridDataLabel>
+					<GridDataLabel>{t("health.field.severity")}</GridDataLabel>
 					<GridDataValue>{accessUrl.severity}</GridDataValue>
 
-					<GridDataLabel>Access URL</GridDataLabel>
+					<GridDataLabel>{t("health.field.accessUrl")}</GridDataLabel>
 					<GridDataValue>{accessUrl.access_url}</GridDataValue>
 
-					<GridDataLabel>Reachable</GridDataLabel>
-					<GridDataValue>{accessUrl.reachable ? "Yes" : "No"}</GridDataValue>
+					<GridDataLabel>{t("health.field.reachable")}</GridDataLabel>
+					<GridDataValue>
+						{accessUrl.reachable ? t("health.yes") : t("health.no")}
+					</GridDataValue>
 
-					<GridDataLabel>Status Code</GridDataLabel>
+					<GridDataLabel>{t("health.field.statusCode")}</GridDataLabel>
 					<GridDataValue>{accessUrl.status_code}</GridDataValue>
 				</GridData>
 			</Main>

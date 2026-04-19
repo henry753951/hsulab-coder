@@ -5,11 +5,13 @@ import { getErrorDetail, getErrorMessage } from "#/api/errors";
 import { getApps, revokeApp } from "#/api/queries/oauth2";
 import { DeleteDialog } from "#/components/Dialogs/DeleteDialog/DeleteDialog";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { Section } from "../Section";
 import OAuth2ProviderPageView from "./OAuth2ProviderPageView";
 
 const OAuth2ProviderPage: FC = () => {
 	const { user: me } = useAuthenticated();
+	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 	const userOAuth2AppsQuery = useQuery(getApps(me.id));
 	const revokeAppMutation = useMutation(revokeApp(queryClient, me.id));
@@ -19,7 +21,7 @@ const OAuth2ProviderPage: FC = () => {
 	);
 
 	return (
-		<Section title="OAuth2 Applications" layout="fluid">
+		<Section title={t("common.oauth2Applications")} layout="fluid">
 			<OAuth2ProviderPageView
 				isLoading={userOAuth2AppsQuery.isLoading}
 				error={userOAuth2AppsQuery.error}
@@ -30,10 +32,13 @@ const OAuth2ProviderPage: FC = () => {
 			/>
 			{appToRevoke !== undefined && (
 				<DeleteDialog
-					title="Revoke Application"
+					title={t("settings.oauth2.revoke.title")}
 					verb="Revoking"
-					info={`This will invalidate any tokens created by the OAuth2 application "${appToRevoke.name}".`}
-					label="Name of the application to revoke"
+					info={t(
+						'This will invalidate any tokens created by the OAuth2 application "{appName}".',
+						{ appName: appToRevoke.name },
+					)}
+					label={t("settings.oauth2.revoke.label")}
 					isOpen
 					confirmLoading={revokeAppMutation.isPending}
 					name={appToRevoke.name}
@@ -43,12 +48,14 @@ const OAuth2ProviderPage: FC = () => {
 						try {
 							await revokeAppMutation.mutateAsync(appToRevoke.id);
 							toast.success(
-								`OAuth2 application "${appToRevoke.name}" revoked successfully.`,
+								t('OAuth2 application "{appName}" revoked successfully.', {
+									appName: appToRevoke.name,
+								}),
 							);
 							setAppIdToRevoke(undefined);
 						} catch (error) {
 							toast.error(
-								getErrorMessage(error, "Failed to revoke application."),
+								getErrorMessage(error, t("settings.oauth2.revoke.error")),
 								{
 									description: getErrorDetail(error),
 								},

@@ -8,6 +8,7 @@ import {
 } from "#/api/queries/appearance";
 import type { UpdateAppearanceConfig } from "#/api/typesGenerated";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDashboard } from "#/modules/dashboard/useDashboard";
 import { useFeatureVisibility } from "#/modules/dashboard/useFeatureVisibility";
 import { RequirePermission } from "#/modules/permissions/RequirePermission";
@@ -20,6 +21,7 @@ import { AppearanceSettingsPageView } from "./AppearanceSettingsPageView";
 // the command line would be a significantly worse user experience.
 const AppearanceSettingsPage: FC = () => {
 	const { appearance, entitlements } = useDashboard();
+	const { t } = useTranslation();
 	const { multiple_organizations: hasPremiumLicense } = useFeatureVisibility();
 	const queryClient = useQueryClient();
 	const updateAppearanceMutation = useMutation(updateAppearance(queryClient));
@@ -38,12 +40,12 @@ const AppearanceSettingsPage: FC = () => {
 		});
 
 		toast.promise(mutation, {
-			loading: "Updating appearance settings...",
-			success: "Appearance settings updated successfully.",
+			loading: t("deployment.appearance.update.loading"),
+			success: t("deployment.appearance.update.success"),
 			error: (error) => ({
 				message: getErrorMessage(
 					error,
-					"Failed to update appearance settings.",
+					t("deployment.appearance.update.error"),
 				),
 				description: getErrorDetail(error),
 			}),
@@ -52,7 +54,7 @@ const AppearanceSettingsPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("Appearance Settings")}</title>
+			<title>{pageTitle(t("deployment.appearance.pageTitle"))}</title>
 
 			<RequirePermission isFeatureVisible={canEditAppearance}>
 				<AppearanceSettingsPageView

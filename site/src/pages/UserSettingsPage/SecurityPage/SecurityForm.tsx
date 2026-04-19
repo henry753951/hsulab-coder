@@ -8,6 +8,7 @@ import { Form, FormFields } from "#/components/Form/Form";
 import { FormField } from "#/components/FormField/FormField";
 import { PasswordField } from "#/components/PasswordField/PasswordField";
 import { Spinner } from "#/components/Spinner/Spinner";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { getFormHelpers } from "#/utils/formUtils";
 
 interface SecurityFormValues {
@@ -43,6 +44,7 @@ export const SecurityForm: FC<SecurityFormProps> = ({
 	onSubmit,
 	error,
 }) => {
+	const { t } = useTranslation();
 	const form: FormikContextType<SecurityFormValues> =
 		useFormik<SecurityFormValues>({
 			initialValues: {
@@ -57,9 +59,7 @@ export const SecurityForm: FC<SecurityFormProps> = ({
 
 	if (disabled) {
 		return (
-			<Alert severity="info">
-				Password changes are only allowed for password based accounts.
-			</Alert>
+			<Alert severity="info">{t("settings.security.password.disabled")}</Alert>
 		);
 	}
 
@@ -69,18 +69,18 @@ export const SecurityForm: FC<SecurityFormProps> = ({
 				{Boolean(error) && <ErrorAlert error={error} />}
 				<FormField
 					field={getFieldHelpers("old_password")}
-					label="Old Password"
+					label={t("settings.security.password.old")}
 					type="password"
 					autoComplete="current-password"
 				/>
 				<PasswordField
 					field={getFieldHelpers("password")}
-					label="New Password"
+					label={t("settings.security.password.new")}
 					autoComplete="new-password"
 				/>
 				<FormField
 					field={getFieldHelpers("confirm_password")}
-					label="Confirm Password"
+					label={t("settings.security.password.confirm")}
 					type="password"
 					autoComplete="new-password"
 				/>
@@ -88,7 +88,7 @@ export const SecurityForm: FC<SecurityFormProps> = ({
 				<div>
 					<Button disabled={isLoading} type="submit">
 						<Spinner loading={isLoading} />
-						Update password
+						{t("settings.security.password.update")}
 					</Button>
 				</div>
 			</FormFields>

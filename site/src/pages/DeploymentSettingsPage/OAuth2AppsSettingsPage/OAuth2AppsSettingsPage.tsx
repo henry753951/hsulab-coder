@@ -2,18 +2,20 @@ import type { FC } from "react";
 import { useQuery } from "react-query";
 import { getApps } from "#/api/queries/oauth2";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import OAuth2AppsSettingsPageView from "./OAuth2AppsSettingsPageView";
 
 const OAuth2AppsSettingsPage: FC = () => {
 	const { permissions } = useAuthenticated();
+	const { t } = useTranslation();
 	const appsQuery = useQuery(getApps());
 
 	const canCreateApp = permissions.createOAuth2App;
 
 	return (
 		<>
-			<title>{pageTitle("OAuth2 Applications")}</title>
+			<title>{pageTitle(t("common.oauth2Applications"))}</title>
 
 			<OAuth2AppsSettingsPageView
 				apps={appsQuery.data}

@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { getErrorDetail, getErrorMessage } from "#/api/errors";
 import type { APIKeyWithOwner } from "#/api/typesGenerated";
 import { ConfirmDialog } from "#/components/Dialogs/ConfirmDialog/ConfirmDialog";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDeleteToken } from "./hooks";
 
 interface ConfirmDeleteDialogProps {
@@ -16,18 +17,19 @@ export const ConfirmDeleteDialog: FC<ConfirmDeleteDialogProps> = ({
 	token,
 	setToken,
 }) => {
+	const { t } = useTranslation();
 	const tokenName = token?.token_name;
 
 	const { mutate: deleteToken, isPending: isDeleting } =
 		useDeleteToken(queryKey);
 
 	const onDeleteSuccess = () => {
-		toast.success("Token has been deleted.");
+		toast.success(t("settings.tokens.delete.success"));
 		setToken(undefined);
 	};
 
 	const onDeleteError = (error: Error) => {
-		const message = getErrorMessage(error, "Failed to delete token");
+		const message = getErrorMessage(error, t("settings.tokens.delete.error"));
 		toast.error(message, {
 			description: getErrorDetail(error),
 		});
@@ -37,13 +39,10 @@ export const ConfirmDeleteDialog: FC<ConfirmDeleteDialogProps> = ({
 	return (
 		<ConfirmDialog
 			type="delete"
-			title="Delete Token"
-			description={
-				<>
-					Are you sure you want to permanently delete token{" "}
-					<strong>{tokenName}</strong>?
-				</>
-			}
+			title={t("settings.tokens.delete.title")}
+			description={t("settings.tokens.delete.description", {
+				tokenName: tokenName ?? "",
+			})}
 			open={Boolean(token) || isDeleting}
 			confirmLoading={isDeleting}
 			onConfirm={() => {

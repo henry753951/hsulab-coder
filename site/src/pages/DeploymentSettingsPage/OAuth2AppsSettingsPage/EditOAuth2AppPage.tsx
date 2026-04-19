@@ -6,12 +6,14 @@ import { getErrorDetail } from "#/api/errors";
 import * as oauth2 from "#/api/queries/oauth2";
 import type * as TypesGen from "#/api/typesGenerated";
 import { useAuthenticated } from "#/hooks/useAuthenticated";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import { EditOAuth2AppPageView } from "./EditOAuth2AppPageView";
 
 const EditOAuth2AppPage: FC = () => {
 	const navigate = useNavigate();
 	const { permissions } = useAuthenticated();
+	const { t } = useTranslation();
 	const { appId } = useParams() as { appId: string };
 
 	// When a new secret is created it is returned with the full secret.  This is
@@ -34,7 +36,7 @@ const EditOAuth2AppPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("Edit OAuth2 Application")}</title>
+			<title>{pageTitle(t("deployment.oauth2.edit.pageTitle"))}</title>
 
 			<EditOAuth2AppPageView
 				app={appQuery.data}
@@ -67,9 +69,14 @@ const EditOAuth2AppPage: FC = () => {
 						},
 					);
 					toast.promise(mutation, {
-						success: `Successfully updated the OAuth2 application "${req.name}".`,
+						success: t(
+							'Successfully updated the OAuth2 application "{appName}".',
+							{ appName: req.name },
+						),
 						error: (error) => ({
-							message: `Failed to update "${req.name}" OAuth2 application.`,
+							message: t('Failed to update "{appName}" OAuth2 application.', {
+								appName: req.name,
+							}),
 							description: getErrorDetail(error),
 						}),
 					});
@@ -78,15 +85,23 @@ const EditOAuth2AppPage: FC = () => {
 					const mutation = deleteAppMutation.mutateAsync(appId, {
 						onSuccess: () => {
 							toast.success(
-								`You have successfully deleted the "${name}" OAuth2 application.`,
+								t(
+									'You have successfully deleted the "{appName}" OAuth2 application.',
+									{ appName: name },
+								),
 							);
 							navigate("/deployment/oauth2-provider/apps?deleted=true");
 						},
 					});
 					toast.promise(mutation, {
-						success: `You have successfully deleted the "${name}" OAuth2 application.`,
+						success: t(
+							'You have successfully deleted the "{appName}" OAuth2 application.',
+							{ appName: name },
+						),
 						error: (error) => ({
-							message: `Failed to delete "${name}" OAuth2 application.`,
+							message: t('Failed to delete "{appName}" OAuth2 application.', {
+								appName: name,
+							}),
 							description: getErrorDetail(error),
 						}),
 					});
@@ -98,9 +113,9 @@ const EditOAuth2AppPage: FC = () => {
 						},
 					});
 					toast.promise(mutation, {
-						success: "Successfully generated OAuth2 client secret.",
+						success: t("deployment.oauth2.clientSecret.generateSuccess"),
 						error: (error) => ({
-							message: "Failed to generate OAuth2 client secret.",
+							message: t("deployment.oauth2.clientSecret.generateError"),
 							description: getErrorDetail(error),
 						}),
 					});
@@ -117,9 +132,9 @@ const EditOAuth2AppPage: FC = () => {
 						},
 					);
 					toast.promise(mutation, {
-						success: "Successfully deleted an OAuth2 client secret.",
+						success: t("deployment.oauth2.clientSecret.deleteSuccess"),
 						error: (error) => ({
-							message: "Failed to delete OAuth2 client secret.",
+							message: t("deployment.oauth2.clientSecret.deleteError"),
 							description: getErrorDetail(error),
 						}),
 					});

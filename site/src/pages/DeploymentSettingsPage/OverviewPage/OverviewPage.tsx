@@ -7,12 +7,14 @@ import {
 	isKnownExperiment,
 } from "#/api/queries/experiments";
 import { useEmbeddedMetadata } from "#/hooks/useEmbeddedMetadata";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { useDeploymentConfig } from "#/modules/management/DeploymentConfigProvider";
 import { pageTitle } from "#/utils/page";
 import { OverviewPageView } from "./OverviewPageView";
 
 const OverviewPage: FC = () => {
 	const { deploymentConfig } = useDeploymentConfig();
+	const { t } = useTranslation();
 	const safeExperimentsQuery = useQuery(availableExperiments());
 
 	const { metadata } = useEmbeddedMetadata();
@@ -28,7 +30,9 @@ const OverviewPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("Overview", "Deployment")}</title>
+			<title>
+				{pageTitle(t("deployment.overview.title"), t("deployment.title"))}
+			</title>
 
 			<OverviewPageView
 				deploymentOptions={deploymentConfig.options}

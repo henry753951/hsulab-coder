@@ -14,6 +14,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "#/components/Tooltip/Tooltip";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { DashboardFullPage } from "#/modules/dashboard/DashboardLayout";
 import { cn } from "#/utils/cn";
 import { createDayString } from "#/utils/createDayString";
@@ -30,6 +31,7 @@ const linkStyles = {
 };
 
 export const HealthLayout: FC = () => {
+	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 	const {
 		data: healthStatus,
@@ -43,12 +45,12 @@ export const HealthLayout: FC = () => {
 		refreshHealth(queryClient),
 	);
 	const sections = {
-		derp: "DERP",
-		access_url: "Access URL",
-		websocket: "Websocket",
-		database: "Database",
-		workspace_proxy: "Workspace Proxy",
-		provisioner_daemons: "Provisioner Daemons",
+		derp: t("health.section.derp"),
+		access_url: t("health.section.accessUrl"),
+		websocket: t("health.section.websocket"),
+		database: t("health.section.database"),
+		workspace_proxy: t("health.section.workspaceProxy"),
+		provisioner_daemons: t("health.section.provisionerDaemons"),
 	} as const;
 	const visibleSections = filterVisibleSections(sections);
 
@@ -70,7 +72,7 @@ export const HealthLayout: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("Health")}</title>
+			<title>{pageTitle(t("health.title"))}</title>
 
 			<DashboardFullPage>
 				<div className="flex basis-0 flex-1 overflow-hidden">
@@ -99,12 +101,14 @@ export const HealthLayout: FC = () => {
 											</Button>
 										</TooltipTrigger>
 										<TooltipContent side="bottom">
-											Refresh health checks
+											{t("health.refresh")}
 										</TooltipContent>
 									</Tooltip>
 								</div>
 								<div className="font-medium mt-4">
-									{healthStatus.healthy ? "Healthy" : "Unhealthy"}
+									{healthStatus.healthy
+										? t("health.healthy")
+										: t("health.unhealthy")}
 								</div>
 								<div className="text-content-secondary line-height-[150%]">
 									{healthStatus.healthy
@@ -113,14 +117,14 @@ export const HealthLayout: FC = () => {
 													healthStatus[key as keyof typeof visibleSections];
 												return section.warnings && section.warnings.length > 0;
 											})
-											? "All systems operational, but performance might be degraded"
-											: "All systems operational"
-										: "Some issues have been detected"}
+											? t("health.performanceDegraded")
+											: t("health.allSystemsOperational")
+										: t("health.issuesDetected")}
 								</div>
 							</div>
 
 							<div className="flex flex-col">
-								<span className="font-medium">Last check</span>
+								<span className="font-medium">{t("health.lastCheck")}</span>
 								<span
 									data-chromatic="ignore"
 									className="text-content-secondary line-height-[150%]"
@@ -130,7 +134,7 @@ export const HealthLayout: FC = () => {
 							</div>
 
 							<div className="flex flex-col">
-								<span className="font-medium">Version</span>
+								<span className="font-medium">{t("health.version")}</span>
 								<span
 									data-chromatic="ignore"
 									className="text-content-secondary line-height-[150%]"

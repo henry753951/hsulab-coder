@@ -1,6 +1,7 @@
 import { useOutletContext } from "react-router";
 import type { HealthcheckReport } from "#/api/typesGenerated";
 import { Alert } from "#/components/Alert/Alert";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { pageTitle } from "#/utils/page";
 import {
 	GridData,
@@ -15,17 +16,20 @@ import {
 import { DismissWarningButton } from "./DismissWarningButton";
 
 const DatabasePage = () => {
+	const { t } = useTranslation();
 	const healthStatus = useOutletContext<HealthcheckReport>();
 	const database = healthStatus.database;
 
 	return (
 		<>
-			<title>{pageTitle("Database - Health")}</title>
+			<title>
+				{pageTitle(t("health.section.database"), t("health.title"))}
+			</title>
 
 			<Header>
 				<HeaderTitle>
 					<HealthyDot severity={database.severity} />
-					Database
+					{t("health.section.database")}
 				</HeaderTitle>
 				<DismissWarningButton healthcheck="Database" />
 			</Header>
@@ -45,13 +49,15 @@ const DatabasePage = () => {
 				})}
 
 				<GridData>
-					<GridDataLabel>Reachable</GridDataLabel>
-					<GridDataValue>{database.reachable ? "Yes" : "No"}</GridDataValue>
+					<GridDataLabel>{t("health.field.reachable")}</GridDataLabel>
+					<GridDataValue>
+						{database.reachable ? t("health.yes") : t("health.no")}
+					</GridDataValue>
 
-					<GridDataLabel>Latency</GridDataLabel>
+					<GridDataLabel>{t("health.field.latency")}</GridDataLabel>
 					<GridDataValue>{database.latency_ms}ms</GridDataValue>
 
-					<GridDataLabel>Threshold</GridDataLabel>
+					<GridDataLabel>{t("health.field.threshold")}</GridDataLabel>
 					<GridDataValue>{database.threshold_ms}ms</GridDataValue>
 				</GridData>
 			</Main>

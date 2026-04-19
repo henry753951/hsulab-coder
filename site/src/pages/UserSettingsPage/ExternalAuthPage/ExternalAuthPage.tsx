@@ -9,10 +9,12 @@ import {
 } from "#/api/queries/externalAuth";
 import type { ExternalAuthLinkProvider } from "#/api/typesGenerated";
 import { DeleteDialog } from "#/components/Dialogs/DeleteDialog/DeleteDialog";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { Section } from "../Section";
 import { ExternalAuthPageView } from "./ExternalAuthPageView";
 
 const ExternalAuthPage: FC = () => {
+	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 	// This is used to tell the child components something was unlinked and things
 	// need to be refetched
@@ -24,7 +26,7 @@ const ExternalAuthPage: FC = () => {
 	const validateAppMutation = useMutation(validateExternalAuth(queryClient));
 
 	return (
-		<Section title="External Authentication" layout="fluid">
+		<Section title={t("common.externalAuthentication")} layout="fluid">
 			<ExternalAuthPageView
 				isLoading={externalAuthsQuery.isLoading}
 				getAuthsError={externalAuthsQuery.error}
@@ -37,16 +39,15 @@ const ExternalAuthPage: FC = () => {
 					try {
 						const data = await validateAppMutation.mutateAsync(providerID);
 						if (data.authenticated) {
-							toast.success("Application link is valid.");
+							toast.success(t("settings.externalAuth.validate.success"));
 						} else {
-							toast.error("Application link is not valid.", {
-								description:
-									"Please unlink the application and reauthenticate.",
+							toast.error(t("settings.externalAuth.validate.invalid"), {
+								description: t("settings.externalAuth.validate.reauthenticate"),
 							});
 						}
 					} catch (error) {
 						toast.error(
-							getErrorMessage(error, "Error validating application link."),
+							getErrorMessage(error, t("settings.externalAuth.validate.error")),
 							{
 								description: getErrorDetail(error),
 							},
@@ -56,14 +57,14 @@ const ExternalAuthPage: FC = () => {
 			/>
 			<DeleteDialog
 				key={appToUnlink?.id}
-				title="Unlink Application"
+				title={t("settings.externalAuth.unlink.title")}
 				verb="Unlinking"
 				info={
 					appToUnlink?.supports_revocation
-						? "This action will remove external authentication link and will try to revoke the access token from OAuth2 provider. Auth link will be removed regardless if token revocation is successful."
-						: "This action will not revoke the access token from the OAuth2 provider. It only removes the link on this side. To fully revoke access, you must do so on the OAuth2 provider's side."
+						? t("settings.externalAuth.unlink.revokeInfo")
+						: t("settings.externalAuth.unlink.noRevokeInfo")
 				}
-				label="Name of the application to unlink"
+				label={t("settings.externalAuth.unlink.label")}
 				isOpen={appToUnlink !== undefined}
 				confirmLoading={unlinkAppMutation.isPending}
 				name={appToUnlink?.id ?? ""}
@@ -86,13 +87,16 @@ const ExternalAuthPage: FC = () => {
 						setUnlinked(unlinked + 1);
 						toast.success(
 							unlinkResp.token_revoked
-								? "Successfully deleted external auth link and revoked token from the OAuth2 provider."
-								: "Successfully deleted external auth link. Token has NOT been revoked from the OAuth2 provider.",
+								? t("settings.externalAuth.unlink.revokedSuccess")
+								: t("settings.externalAuth.unlink.success"),
 						);
 					} catch (e) {
-						toast.error(getErrorMessage(e, "Error unlinking application."), {
-							description: getErrorDetail(e),
-						});
+						toast.error(
+							getErrorMessage(e, t("settings.externalAuth.unlink.error")),
+							{
+								description: getErrorDetail(e),
+							},
+						);
 					}
 				}}
 			/>

@@ -9,6 +9,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "#/components/Tooltip/Tooltip";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { createDayString } from "#/utils/createDayString";
 import { pageTitle } from "#/utils/page";
 import {
@@ -23,6 +24,7 @@ import {
 import { DismissWarningButton } from "./DismissWarningButton";
 
 const WorkspaceProxyPage: FC = () => {
+	const { t } = useTranslation();
 	const healthStatus = useOutletContext<HealthcheckReport>();
 	const { workspace_proxy } = healthStatus;
 	const { regions } = workspace_proxy.workspace_proxies;
@@ -30,12 +32,14 @@ const WorkspaceProxyPage: FC = () => {
 
 	return (
 		<>
-			<title>{pageTitle("Workspace Proxy - Health")}</title>
+			<title>
+				{pageTitle(t("health.section.workspaceProxy"), t("health.title"))}
+			</title>
 
 			<Header>
 				<HeaderTitle>
 					<HealthyDot severity={workspace_proxy.severity} />
-					Workspace Proxy
+					{t("health.section.workspaceProxy")}
 				</HeaderTitle>
 				<DismissWarningButton healthcheck="WorkspaceProxy" />
 			</Header>
@@ -102,7 +106,7 @@ const WorkspaceProxyPage: FC = () => {
 												</Pill>
 											</TooltipTrigger>
 											<TooltipContent side="bottom">
-												Wildcard Hostname
+												{t("health.workspaceProxy.wildcardHostname")}
 											</TooltipContent>
 										</Tooltip>
 									)}
@@ -113,21 +117,25 @@ const WorkspaceProxyPage: FC = () => {
 													{region.version}
 												</Pill>
 											</TooltipTrigger>
-											<TooltipContent side="bottom">Version</TooltipContent>
+											<TooltipContent side="bottom">
+												{t("health.version")}
+											</TooltipContent>
 										</Tooltip>
 									)}
 									{region.derp_enabled && (
 										<BooleanPill value={region.derp_enabled}>
-											DERP Enabled
+											{t("health.workspaceProxy.derpEnabled")}
 										</BooleanPill>
 									)}
 									{region.derp_only && (
 										<BooleanPill value={region.derp_only}>
-											DERP Only
+											{t("health.workspaceProxy.derpOnly")}
 										</BooleanPill>
 									)}
 									{region.deleted && (
-										<BooleanPill value={region.deleted}>Deleted</BooleanPill>
+										<BooleanPill value={region.deleted}>
+											{t("health.workspaceProxy.deleted")}
+										</BooleanPill>
 									)}
 								</div>
 							</header>
@@ -144,7 +152,7 @@ const WorkspaceProxyPage: FC = () => {
 								}}
 							>
 								{region.status?.status === "unregistered" ? (
-									<span>Has not connected yet</span>
+									<span>{t("health.workspaceProxy.notConnected")}</span>
 								) : warnings.length === 0 && errors.length === 0 ? (
 									<span>OK</span>
 								) : (

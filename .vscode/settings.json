@@ -29,7 +29,9 @@
 	// Ensure files always have a newline.
 	"files.insertFinalNewline": true,
 	"go.lintTool": "golangci-lint",
-	"go.lintFlags": ["--fast"],
+	"go.lintFlags": [
+		"--fast"
+	],
 	"go.coverageDecorator": {
 		"type": "gutter",
 		"coveredGutterStyle": "blockgreen",
@@ -39,13 +41,16 @@
 	// To reduce redundancy in tests, it's covered by other packages.
 	// Since package coverage pairing can't be defined, all packages cover
 	// all other packages.
-	"go.testFlags": ["-short", "-coverpkg=./..."],
+	"go.testFlags": [
+		"-short",
+		"-coverpkg=./..."
+	],
 	// We often use a version of TypeScript that's ahead of the version shipped
 	// with VS Code.
 	"typescript.tsdk": "./site/node_modules/typescript/lib",
+	"typescript.tsserver.experimental.enableProjectDiagnostics": true,
 	// Playwright tests in VSCode will open a browser to live "view" the test.
 	"playwright.reuseBrowser": true,
-
 	"[javascript][javascriptreact][json][jsonc][typescript][typescriptreact]": {
 		"editor.defaultFormatter": "biomejs.biome",
 		"editor.codeActionsOnSave": {
@@ -53,8 +58,10 @@
 			//   "source.organizeImports.biome": "explicit"
 		}
 	},
-
-	"tailwindCSS.classFunctions": ["cva", "cn"],
+	"tailwindCSS.classFunctions": [
+		"cva",
+		"cn"
+	],
 	"[css][html][markdown][yaml]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
@@ -62,5 +69,8 @@
 	"[markdown]": {
 		"editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
 	},
-	"biome.lsp.bin": "site/node_modules/.bin/biome"
+	"biome.lsp.bin": "site/node_modules/.bin/biome",
+	"[typescriptreact]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	}
 }

@@ -2,6 +2,7 @@ import type { FC } from "react";
 import { useOutletContext } from "react-router";
 import type { HealthcheckReport } from "#/api/typesGenerated";
 import { Alert } from "#/components/Alert/Alert";
+import { useTranslation } from "#/i18n/I18nProvider";
 import { Provisioner } from "#/modules/provisioners/Provisioner";
 import { pageTitle } from "#/utils/page";
 import {
@@ -14,17 +15,20 @@ import {
 import { DismissWarningButton } from "./DismissWarningButton";
 
 const ProvisionerDaemonsPage: FC = () => {
+	const { t } = useTranslation();
 	const healthStatus = useOutletContext<HealthcheckReport>();
 	const { provisioner_daemons: daemons } = healthStatus;
 
 	return (
 		<>
-			<title>{pageTitle("Provisioner Daemons - Health")}</title>
+			<title>
+				{pageTitle(t("health.section.provisionerDaemons"), t("health.title"))}
+			</title>
 
 			<Header>
 				<HeaderTitle>
 					<HealthyDot severity={daemons.severity} />
-					Provisioner Daemons
+					{t("health.section.provisionerDaemons")}
 				</HeaderTitle>
 				<DismissWarningButton healthcheck="ProvisionerDaemons" />
 			</Header>
