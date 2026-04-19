@@ -17,7 +17,10 @@
 	"runArgs": ["--cap-add=SYS_PTRACE"],
 	"customizations": {
 		"vscode": {
-			"extensions": ["biomejs.biome"]
+			"extensions": [
+				"biomejs.biome",
+				"openai.chatgpt"
+			]
 		},
 		"coder": {
 			"apps": [
