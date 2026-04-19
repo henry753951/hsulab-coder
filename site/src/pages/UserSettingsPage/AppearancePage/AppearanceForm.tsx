@@ -3,12 +3,26 @@ import {
 	type TerminalFontName,
 	TerminalFontNames,
 	type UpdateUserAppearanceSettingsRequest,
+	type UserPreferenceLocale,
 } from "#/api/typesGenerated";
 import { ErrorAlert } from "#/components/Alert/ErrorAlert";
 import { PreviewBadge } from "#/components/Badges/Badges";
 import { Label } from "#/components/Label/Label";
 import { RadioGroup, RadioGroupItem } from "#/components/RadioGroup/RadioGroup";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "#/components/Select/Select";
 import { Spinner } from "#/components/Spinner/Spinner";
+import { useTranslation } from "#/i18n/I18nProvider";
+import {
+	isLocale,
+	LOCALE_LABELS,
+	SUPPORTED_LOCALES,
+} from "#/i18n/translations";
 import { DEFAULT_THEME } from "#/theme";
 import {
 	DEFAULT_TERMINAL_FONT,
@@ -29,16 +43,25 @@ const sortedTerminalFontNames = [
 interface AppearanceFormProps {
 	isUpdating?: boolean;
 	error?: unknown;
+	isUpdatingLocale?: boolean;
+	localeError?: unknown;
+	locale: UserPreferenceLocale;
 	initialValues: UpdateUserAppearanceSettingsRequest;
 	onSubmit: (values: UpdateUserAppearanceSettingsRequest) => Promise<unknown>;
+	onLocaleChange: (locale: UserPreferenceLocale) => Promise<unknown>;
 }
 
 export const AppearanceForm: FC<AppearanceFormProps> = ({
 	isUpdating,
 	error,
+	isUpdatingLocale,
+	localeError,
 	onSubmit,
+	onLocaleChange,
+	locale,
 	initialValues,
 }) => {
+	const { t } = useTranslation();
 	const currentTheme = initialValues.theme_preference || DEFAULT_THEME;
 	const currentTerminalFont =
 		initialValues.terminal_font || DEFAULT_TERMINAL_FONT;
@@ -63,14 +86,22 @@ export const AppearanceForm: FC<AppearanceFormProps> = ({
 		});
 	};
 
+	const onChangeLocale = async (value: string) => {
+		if (isUpdatingLocale || !isLocale(value)) {
+			return;
+		}
+		await onLocaleChange(value);
+	};
+
 	return (
 		<form>
 			{Boolean(error) && <ErrorAlert error={error} />}
+			{Boolean(localeError) && <ErrorAlert error={localeError} />}
 
 			<Section
 				title={
 					<div className="flex flex-row items-center gap-2">
-						<span>Theme</span>
+						<span>{t("appearance.theme.title")}</span>
 						<Spinner loading={isUpdating} size="sm" />
 					</div>
 				}
@@ -79,19 +110,19 @@ export const AppearanceForm: FC<AppearanceFormProps> = ({
 			>
 				<div className="flex flex-row flex-wrap gap-4">
 					<AutoThemePreviewButton
-						displayName="Auto"
+						displayName={t("appearance.theme.auto")}
 						active={currentTheme === "auto"}
 						themes={["dark", "light"]}
 						onSelect={() => onChangeTheme("auto")}
 					/>
 					<ThemePreviewButton
-						displayName="Dark"
+						displayName={t("appearance.theme.dark")}
 						active={currentTheme === "dark"}
 						theme="dark"
 						onSelect={() => onChangeTheme("dark")}
 					/>
 					<ThemePreviewButton
-						displayName="Light"
+						displayName={t("appearance.theme.light")}
 						active={currentTheme === "light"}
 						theme="light"
 						onSelect={() => onChangeTheme("light")}
@@ -101,11 +132,14 @@ export const AppearanceForm: FC<AppearanceFormProps> = ({
 			<Section
 				title={
 					<div className="flex flex-row items-center gap-2">
-						<span id="fonts-radio-buttons-group-label">Terminal Font</span>
+						<span id="fonts-radio-buttons-group-label">
+							{t("appearance.terminalFont.title")}
+						</span>
 						<Spinner loading={isUpdating} size="sm" />
 					</div>
 				}
 				layout="fluid"
+				className="mb-12"
 			>
 				<RadioGroup
 					aria-labelledby="fonts-radio-buttons-group-label"
@@ -128,6 +162,37 @@ export const AppearanceForm: FC<AppearanceFormProps> = ({
 						</div>
 					))}
 				</RadioGroup>
+			</Section>
+			<Section
+				title={
+					<div className="flex flex-row items-center gap-2">
+						<span id="language-select-label">
+							{t("appearance.language.title")}
+						</span>
+						<Spinner loading={isUpdatingLocale} size="sm" />
+					</div>
+				}
+				layout="fluid"
+			>
+				<Select
+					value={locale}
+					onValueChange={onChangeLocale}
+					disabled={isUpdatingLocale}
+				>
+					<SelectTrigger
+						aria-labelledby="language-select-label"
+						className="max-w-xs"
+					>
+						<SelectValue />
+					</SelectTrigger>
+					<SelectContent>
+						{SUPPORTED_LOCALES.map((supportedLocale) => (
+							<SelectItem key={supportedLocale} value={supportedLocale}>
+								{LOCALE_LABELS[supportedLocale]}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
 			</Section>
 		</form>
 	);

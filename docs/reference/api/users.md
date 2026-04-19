@@ -1298,6 +1298,7 @@ curl -X GET http://coder-server:8080/api/v2/users/{user}/preferences \
 
 ```json
 {
+  "locale": "en",
   "task_notification_alert_dismissed": true
 }
 ```
@@ -1328,6 +1329,7 @@ curl -X PUT http://coder-server:8080/api/v2/users/{user}/preferences \
 
 ```json
 {
+  "locale": "en",
   "task_notification_alert_dismissed": true
 }
 ```
@@ -1345,6 +1347,7 @@ curl -X PUT http://coder-server:8080/api/v2/users/{user}/preferences \
 
 ```json
 {
+  "locale": "en",
   "task_notification_alert_dismissed": true
 }
 ```

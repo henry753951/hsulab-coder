@@ -1238,8 +1238,23 @@ func (api *API) userPreferenceSettings(rw http.ResponseWriter, r *http.Request) 
 		}
 	}
 
+	locale := codersdk.UserPreferenceLocaleEnglish
+	storedLocale, err := api.Database.GetUserPreferenceLocale(ctx, user.ID)
+	if err != nil {
+		if !errors.Is(err, sql.ErrNoRows) {
+			httpapi.Write(ctx, rw, http.StatusInternalServerError, codersdk.Response{
+				Message: "Error reading user preference settings.",
+				Detail:  err.Error(),
+			})
+			return
+		}
+	} else if isValidUserPreferenceLocale(codersdk.UserPreferenceLocale(storedLocale)) {
+		locale = codersdk.UserPreferenceLocale(storedLocale)
+	}
+
 	httpapi.Write(ctx, rw, http.StatusOK, codersdk.UserPreferenceSettings{
 		TaskNotificationAlertDismissed: taskAlertDismissed,
+		Locale:                         locale,
 	})
 }
 
@@ -1264,6 +1279,43 @@ func (api *API) putUserPreferenceSettings(rw http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	locale := codersdk.UserPreferenceLocaleEnglish
+	storedLocale, err := api.Database.GetUserPreferenceLocale(ctx, user.ID)
+	if err != nil {
+		if !errors.Is(err, sql.ErrNoRows) {
+			httpapi.Write(ctx, rw, http.StatusInternalServerError, codersdk.Response{
+				Message: "Internal error reading user preference locale.",
+				Detail:  err.Error(),
+			})
+			return
+		}
+	} else if isValidUserPreferenceLocale(codersdk.UserPreferenceLocale(storedLocale)) {
+		locale = codersdk.UserPreferenceLocale(storedLocale)
+	}
+
+	if params.Locale != nil {
+		if !isValidUserPreferenceLocale(*params.Locale) {
+			httpapi.Write(ctx, rw, http.StatusBadRequest, codersdk.Response{
+				Message: "Invalid user preference locale.",
+				Detail:  "Locale must be one of: en, zh-TW.",
+			})
+			return
+		}
+
+		updatedLocale, err := api.Database.UpdateUserPreferenceLocale(ctx, database.UpdateUserPreferenceLocaleParams{
+			UserID: user.ID,
+			Locale: string(*params.Locale),
+		})
+		if err != nil {
+			httpapi.Write(ctx, rw, http.StatusInternalServerError, codersdk.Response{
+				Message: "Internal error updating user preference locale.",
+				Detail:  err.Error(),
+			})
+			return
+		}
+		locale = codersdk.UserPreferenceLocale(updatedLocale)
+	}
+
 	updatedTaskAlertDismissed, err := api.Database.UpdateUserTaskNotificationAlertDismissed(ctx, database.UpdateUserTaskNotificationAlertDismissedParams{
 		UserID:                         user.ID,
 		TaskNotificationAlertDismissed: params.TaskNotificationAlertDismissed,
@@ -1278,11 +1330,16 @@ func (api *API) putUserPreferenceSettings(rw http.ResponseWriter, r *http.Reques
 
 	httpapi.Write(ctx, rw, http.StatusOK, codersdk.UserPreferenceSettings{
 		TaskNotificationAlertDismissed: updatedTaskAlertDismissed,
+		Locale:                         locale,
 	})
 }
 
 func isValidFontName(font codersdk.TerminalFontName) bool {
 	return slices.Contains(codersdk.TerminalFontNames, font)
+}
+
+func isValidUserPreferenceLocale(locale codersdk.UserPreferenceLocale) bool {
+	return slices.Contains(codersdk.UserPreferenceLocales, locale)
 }
 
 // @Summary Update user password

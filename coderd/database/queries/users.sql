@@ -263,6 +263,29 @@ WHERE user_configs.user_id = @user_id
 	AND user_configs.key = 'preference_task_notification_alert_dismissed'
 RETURNING value::boolean AS task_notification_alert_dismissed;
 
+-- name: GetUserPreferenceLocale :one
+SELECT
+	value AS locale
+FROM
+	user_configs
+WHERE
+	user_id = @user_id
+	AND key = 'preference_locale';
+
+-- name: UpdateUserPreferenceLocale :one
+INSERT INTO
+	user_configs (user_id, key, value)
+VALUES
+	(@user_id, 'preference_locale', @locale)
+ON CONFLICT
+	ON CONSTRAINT user_configs_pkey
+DO UPDATE
+SET
+	value = @locale
+WHERE user_configs.user_id = @user_id
+	AND user_configs.key = 'preference_locale'
+RETURNING value AS locale;
+
 -- name: UpdateUserRoles :one
 UPDATE
 	users

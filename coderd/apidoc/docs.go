@@ -21537,6 +21537,9 @@ const docTemplate = `{
         "codersdk.UpdateUserPreferenceSettingsRequest": {
             "type": "object",
             "properties": {
+                "locale": {
+                    "$ref": "#/definitions/codersdk.UserPreferenceLocale"
+                },
                 "task_notification_alert_dismissed": {
                     "type": "boolean"
                 }
@@ -21992,9 +21995,23 @@ const docTemplate = `{
                 }
             }
         },
+        "codersdk.UserPreferenceLocale": {
+            "type": "string",
+            "enum": [
+                "en",
+                "zh-TW"
+            ],
+            "x-enum-varnames": [
+                "UserPreferenceLocaleEnglish",
+                "UserPreferenceLocaleTraditionalChinese"
+            ]
+        },
         "codersdk.UserPreferenceSettings": {
             "type": "object",
             "properties": {
+                "locale": {
+                    "$ref": "#/definitions/codersdk.UserPreferenceLocale"
+                },
                 "task_notification_alert_dismissed": {
                     "type": "boolean"
                 }

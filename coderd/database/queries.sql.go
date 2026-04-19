@@ -24764,6 +24764,23 @@ func (q *sqlQuerier) GetUserCount(ctx context.Context, includeSystem bool) (int6
 	return count, err
 }
 
+const getUserPreferenceLocale = `-- name: GetUserPreferenceLocale :one
+SELECT
+	value AS locale
+FROM
+	user_configs
+WHERE
+	user_id = $1
+	AND key = 'preference_locale'
+`
+
+func (q *sqlQuerier) GetUserPreferenceLocale(ctx context.Context, userID uuid.UUID) (string, error) {
+	row := q.db.QueryRowContext(ctx, getUserPreferenceLocale, userID)
+	var locale string
+	err := row.Scan(&locale)
+	return locale, err
+}
+
 const getUserTaskNotificationAlertDismissed = `-- name: GetUserTaskNotificationAlertDismissed :one
 SELECT
 	value::boolean as task_notification_alert_dismissed
@@ -25461,6 +25478,33 @@ func (q *sqlQuerier) UpdateUserLoginType(ctx context.Context, arg UpdateUserLogi
 		&i.ChatSpendLimitMicros,
 	)
 	return i, err
+}
+
+const updateUserPreferenceLocale = `-- name: UpdateUserPreferenceLocale :one
+INSERT INTO
+	user_configs (user_id, key, value)
+VALUES
+	($1, 'preference_locale', $2)
+ON CONFLICT
+	ON CONSTRAINT user_configs_pkey
+DO UPDATE
+SET
+	value = $2
+WHERE user_configs.user_id = $1
+	AND user_configs.key = 'preference_locale'
+RETURNING value AS locale
+`
+
+type UpdateUserPreferenceLocaleParams struct {
+	UserID uuid.UUID `db:"user_id" json:"user_id"`
+	Locale string    `db:"locale" json:"locale"`
+}
+
+func (q *sqlQuerier) UpdateUserPreferenceLocale(ctx context.Context, arg UpdateUserPreferenceLocaleParams) (string, error) {
+	row := q.db.QueryRowContext(ctx, updateUserPreferenceLocale, arg.UserID, arg.Locale)
+	var locale string
+	err := row.Scan(&locale)
+	return locale, err
 }
 
 const updateUserProfile = `-- name: UpdateUserProfile :one

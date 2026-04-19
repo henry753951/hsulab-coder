@@ -7937,6 +7937,7 @@ export interface UpdateUserPasswordRequest {
 // From codersdk/users.go
 export interface UpdateUserPreferenceSettingsRequest {
 	readonly task_notification_alert_dismissed: boolean;
+	readonly locale?: UserPreferenceLocale;
 }
 
 // From codersdk/users.go
@@ -8298,8 +8299,14 @@ export interface UserParameter {
 }
 
 // From codersdk/users.go
+export type UserPreferenceLocale = "en" | "zh-TW";
+
+export const UserPreferenceLocales: UserPreferenceLocale[] = ["en", "zh-TW"];
+
+// From codersdk/users.go
 export interface UserPreferenceSettings {
 	readonly task_notification_alert_dismissed: boolean;
+	readonly locale: UserPreferenceLocale;
 }
 
 // From codersdk/deployment.go

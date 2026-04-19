@@ -5222,6 +5222,21 @@ func (mr *MockStoreMockRecorder) GetUserNotificationPreferences(ctx, userID any)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserNotificationPreferences", reflect.TypeOf((*MockStore)(nil).GetUserNotificationPreferences), ctx, userID)
 }
 
+// GetUserPreferenceLocale mocks base method.
+func (m *MockStore) GetUserPreferenceLocale(ctx context.Context, userID uuid.UUID) (string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetUserPreferenceLocale", ctx, userID)
+	ret0, _ := ret[0].(string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserPreferenceLocale indicates an expected call of GetUserPreferenceLocale.
+func (mr *MockStoreMockRecorder) GetUserPreferenceLocale(ctx, userID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserPreferenceLocale", reflect.TypeOf((*MockStore)(nil).GetUserPreferenceLocale), ctx, userID)
+}
+
 // GetUserSecretByUserIDAndName mocks base method.
 func (m *MockStore) GetUserSecretByUserIDAndName(ctx context.Context, arg database.GetUserSecretByUserIDAndNameParams) (database.UserSecret, error) {
 	m.ctrl.T.Helper()
@@ -9239,6 +9254,21 @@ func (m *MockStore) UpdateUserNotificationPreferences(ctx context.Context, arg d
 func (mr *MockStoreMockRecorder) UpdateUserNotificationPreferences(ctx, arg any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateUserNotificationPreferences", reflect.TypeOf((*MockStore)(nil).UpdateUserNotificationPreferences), ctx, arg)
+}
+
+// UpdateUserPreferenceLocale mocks base method.
+func (m *MockStore) UpdateUserPreferenceLocale(ctx context.Context, arg database.UpdateUserPreferenceLocaleParams) (string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "UpdateUserPreferenceLocale", ctx, arg)
+	ret0, _ := ret[0].(string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// UpdateUserPreferenceLocale indicates an expected call of UpdateUserPreferenceLocale.
+func (mr *MockStoreMockRecorder) UpdateUserPreferenceLocale(ctx, arg any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateUserPreferenceLocale", reflect.TypeOf((*MockStore)(nil).UpdateUserPreferenceLocale), ctx, arg)
 }
 
 // UpdateUserProfile mocks base method.

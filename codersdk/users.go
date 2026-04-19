@@ -261,11 +261,25 @@ type UpdateUserAppearanceSettingsRequest struct {
 }
 
 type UserPreferenceSettings struct {
-	TaskNotificationAlertDismissed bool `json:"task_notification_alert_dismissed"`
+	TaskNotificationAlertDismissed bool                 `json:"task_notification_alert_dismissed"`
+	Locale                         UserPreferenceLocale `json:"locale"`
 }
 
 type UpdateUserPreferenceSettingsRequest struct {
-	TaskNotificationAlertDismissed bool `json:"task_notification_alert_dismissed"`
+	TaskNotificationAlertDismissed bool                  `json:"task_notification_alert_dismissed"`
+	Locale                         *UserPreferenceLocale `json:"locale,omitempty"`
+}
+
+type UserPreferenceLocale string
+
+const (
+	UserPreferenceLocaleEnglish            UserPreferenceLocale = "en"
+	UserPreferenceLocaleTraditionalChinese UserPreferenceLocale = "zh-TW"
+)
+
+var UserPreferenceLocales = []UserPreferenceLocale{
+	UserPreferenceLocaleEnglish,
+	UserPreferenceLocaleTraditionalChinese,
 }
 
 type UpdateUserPasswordRequest struct {

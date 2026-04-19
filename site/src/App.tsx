@@ -14,6 +14,7 @@ import { Toaster } from "./components/Toaster/Toaster";
 import { AuthProvider } from "./contexts/auth/AuthProvider";
 import { DiffsWorkerPoolProvider } from "./contexts/DiffsWorkerPoolProvider";
 import { ThemeProvider } from "./contexts/ThemeProvider";
+import { I18nProvider } from "./i18n/I18nProvider";
 import { router } from "./router";
 
 const defaultQueryClient = new QueryClient({
@@ -55,12 +56,14 @@ export const AppProviders: FC<AppProvidersProps> = ({
 		<QueryClientProvider client={queryClient}>
 			<DiffsWorkerPoolProvider>
 				<AuthProvider>
-					<ThemeProvider>
-						<TooltipProvider delayDuration={100}>
-							{children}
-							<Toaster />
-						</TooltipProvider>
-					</ThemeProvider>
+					<I18nProvider>
+						<ThemeProvider>
+							<TooltipProvider delayDuration={100}>
+								{children}
+								<Toaster />
+							</TooltipProvider>
+						</ThemeProvider>
+					</I18nProvider>
 				</AuthProvider>
 			</DiffsWorkerPoolProvider>
 			{showDevtools && <ReactQueryDevtools initialIsOpen={showDevtools} />}

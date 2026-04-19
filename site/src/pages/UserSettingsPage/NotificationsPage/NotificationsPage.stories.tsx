@@ -211,7 +211,7 @@ export const EnablingTaskNotificationClearsAlertDismissal: Story = {
 			{
 				// User preferences: alert was previously dismissed
 				key: ["me", "preferences"],
-				data: { task_notification_alert_dismissed: true },
+				data: { task_notification_alert_dismissed: true, locale: "en" },
 			},
 		],
 	},
@@ -233,6 +233,7 @@ export const EnablingTaskNotificationClearsAlertDismissal: Story = {
 			"updateUserPreferenceSettings",
 		).mockResolvedValue({
 			task_notification_alert_dismissed: false,
+			locale: "en",
 		});
 
 		await step("Enable Task Idle notification", async () => {

@@ -10655,15 +10655,17 @@ Restarts will only happen on weekdays in this list on weeks which line up with W
 
 ```json
 {
+  "locale": "en",
   "task_notification_alert_dismissed": true
 }
 ```
 
 ### Properties
 
-| Name                                | Type    | Required | Restrictions | Description |
-|-------------------------------------|---------|----------|--------------|-------------|
-| `task_notification_alert_dismissed` | boolean | false    |              |             |
+| Name                                | Type                                                           | Required | Restrictions | Description |
+|-------------------------------------|----------------------------------------------------------------|----------|--------------|-------------|
+| `locale`                            | [codersdk.UserPreferenceLocale](#codersdkuserpreferencelocale) | false    |              |             |
+| `task_notification_alert_dismissed` | boolean                                                        | false    |              |             |
 
 ## codersdk.UpdateUserProfileRequest
 
@@ -11221,19 +11223,35 @@ If the schedule is empty, the user will be updated to use the default schedule.|
 | `name`  | string | false    |              |             |
 | `value` | string | false    |              |             |
 
+## codersdk.UserPreferenceLocale
+
+```json
+"en"
+```
+
+### Properties
+
+#### Enumerated Values
+
+| Value(s)      |
+|---------------|
+| `en`, `zh-TW` |
+
 ## codersdk.UserPreferenceSettings
 
 ```json
 {
+  "locale": "en",
   "task_notification_alert_dismissed": true
 }
 ```
 
 ### Properties
 
-| Name                                | Type    | Required | Restrictions | Description |
-|-------------------------------------|---------|----------|--------------|-------------|
-| `task_notification_alert_dismissed` | boolean | false    |              |             |
+| Name                                | Type                                                           | Required | Restrictions | Description |
+|-------------------------------------|----------------------------------------------------------------|----------|--------------|-------------|
+| `locale`                            | [codersdk.UserPreferenceLocale](#codersdkuserpreferencelocale) | false    |              |             |
+| `task_notification_alert_dismissed` | boolean                                                        | false    |              |             |
 
 ## codersdk.UserQuietHoursScheduleConfig
 

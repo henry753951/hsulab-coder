@@ -541,7 +541,7 @@ export const AllTaskNotificationsDisabledAlertVisible: Story = {
 			{
 				// User preferences: alert NOT dismissed
 				key: ["me", "preferences"],
-				data: { task_notification_alert_dismissed: false },
+				data: { task_notification_alert_dismissed: false, locale: "en" },
 			},
 		],
 	},
@@ -572,7 +572,7 @@ export const AllTaskNotificationsDisabledAlertDismissed: Story = {
 			{
 				// User preferences: alert IS dismissed
 				key: ["me", "preferences"],
-				data: { task_notification_alert_dismissed: true },
+				data: { task_notification_alert_dismissed: true, locale: "en" },
 			},
 		],
 	},
@@ -609,7 +609,7 @@ export const OneTaskNotificationEnabledAlertHidden: Story = {
 			{
 				// User preferences: doesn't matter since alert shouldn't show anyway
 				key: ["me", "preferences"],
-				data: { task_notification_alert_dismissed: false },
+				data: { task_notification_alert_dismissed: false, locale: "en" },
 			},
 		],
 	},
@@ -645,7 +645,7 @@ export const AllTaskNotificationsExplicitlyDisabledAlertVisible: Story = {
 			{
 				// User preferences: alert NOT dismissed
 				key: ["me", "preferences"],
-				data: { task_notification_alert_dismissed: false },
+				data: { task_notification_alert_dismissed: false, locale: "en" },
 			},
 		],
 	},

@@ -2792,6 +2792,14 @@ func (m queryMetricsStore) GetUserNotificationPreferences(ctx context.Context, u
 	return r0, r1
 }
 
+func (m queryMetricsStore) GetUserPreferenceLocale(ctx context.Context, userID uuid.UUID) (string, error) {
+	start := time.Now()
+	r0, r1 := m.s.GetUserPreferenceLocale(ctx, userID)
+	m.queryLatencies.WithLabelValues("GetUserPreferenceLocale").Observe(time.Since(start).Seconds())
+	m.queryCounts.WithLabelValues(httpmw.ExtractHTTPRoute(ctx), httpmw.ExtractHTTPMethod(ctx), "GetUserPreferenceLocale").Inc()
+	return r0, r1
+}
+
 func (m queryMetricsStore) GetUserSecretByUserIDAndName(ctx context.Context, arg database.GetUserSecretByUserIDAndNameParams) (database.UserSecret, error) {
 	start := time.Now()
 	r0, r1 := m.s.GetUserSecretByUserIDAndName(ctx, arg)
@@ -4901,6 +4909,14 @@ func (m queryMetricsStore) UpdateUserNotificationPreferences(ctx context.Context
 	r0, r1 := m.s.UpdateUserNotificationPreferences(ctx, arg)
 	m.queryLatencies.WithLabelValues("UpdateUserNotificationPreferences").Observe(time.Since(start).Seconds())
 	m.queryCounts.WithLabelValues(httpmw.ExtractHTTPRoute(ctx), httpmw.ExtractHTTPMethod(ctx), "UpdateUserNotificationPreferences").Inc()
+	return r0, r1
+}
+
+func (m queryMetricsStore) UpdateUserPreferenceLocale(ctx context.Context, arg database.UpdateUserPreferenceLocaleParams) (string, error) {
+	start := time.Now()
+	r0, r1 := m.s.UpdateUserPreferenceLocale(ctx, arg)
+	m.queryLatencies.WithLabelValues("UpdateUserPreferenceLocale").Observe(time.Since(start).Seconds())
+	m.queryCounts.WithLabelValues(httpmw.ExtractHTTPRoute(ctx), httpmw.ExtractHTTPMethod(ctx), "UpdateUserPreferenceLocale").Inc()
 	return r0, r1
 }
 

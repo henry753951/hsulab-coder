@@ -1886,6 +1886,89 @@ func TestUserTaskNotificationAlertDismissed(t *testing.T) {
 	})
 }
 
+func TestUserPreferenceLocale(t *testing.T) {
+	t.Parallel()
+
+	// Single instance shared across all sub-tests. Each sub-test
+	// creates its own non-admin user for isolation.
+	adminClient := coderdtest.New(t, nil)
+	firstUser := coderdtest.CreateFirstUser(t, adminClient)
+
+	t.Run("defaults to english", func(t *testing.T) {
+		t.Parallel()
+
+		client, _ := coderdtest.CreateAnotherUser(t, adminClient, firstUser.OrganizationID)
+
+		ctx, cancel := context.WithTimeout(context.Background(), testutil.WaitShort)
+		defer cancel()
+
+		settings, err := client.GetUserPreferenceSettings(ctx, codersdk.Me)
+		require.NoError(t, err)
+		require.Equal(t, codersdk.UserPreferenceLocaleEnglish, settings.Locale)
+	})
+
+	t.Run("updates to traditional chinese", func(t *testing.T) {
+		t.Parallel()
+
+		client, _ := coderdtest.CreateAnotherUser(t, adminClient, firstUser.OrganizationID)
+
+		ctx, cancel := context.WithTimeout(context.Background(), testutil.WaitShort)
+		defer cancel()
+
+		locale := codersdk.UserPreferenceLocaleTraditionalChinese
+		updated, err := client.UpdateUserPreferenceSettings(ctx, codersdk.Me, codersdk.UpdateUserPreferenceSettingsRequest{
+			TaskNotificationAlertDismissed: true,
+			Locale:                         &locale,
+		})
+		require.NoError(t, err)
+		require.True(t, updated.TaskNotificationAlertDismissed)
+		require.Equal(t, codersdk.UserPreferenceLocaleTraditionalChinese, updated.Locale)
+
+		settings, err := client.GetUserPreferenceSettings(ctx, codersdk.Me)
+		require.NoError(t, err)
+		require.Equal(t, codersdk.UserPreferenceLocaleTraditionalChinese, settings.Locale)
+	})
+
+	t.Run("preserves locale when omitted", func(t *testing.T) {
+		t.Parallel()
+
+		client, _ := coderdtest.CreateAnotherUser(t, adminClient, firstUser.OrganizationID)
+
+		ctx, cancel := context.WithTimeout(context.Background(), testutil.WaitShort)
+		defer cancel()
+
+		locale := codersdk.UserPreferenceLocaleTraditionalChinese
+		_, err := client.UpdateUserPreferenceSettings(ctx, codersdk.Me, codersdk.UpdateUserPreferenceSettingsRequest{
+			TaskNotificationAlertDismissed: true,
+			Locale:                         &locale,
+		})
+		require.NoError(t, err)
+
+		updated, err := client.UpdateUserPreferenceSettings(ctx, codersdk.Me, codersdk.UpdateUserPreferenceSettingsRequest{
+			TaskNotificationAlertDismissed: false,
+		})
+		require.NoError(t, err)
+		require.False(t, updated.TaskNotificationAlertDismissed)
+		require.Equal(t, codersdk.UserPreferenceLocaleTraditionalChinese, updated.Locale)
+	})
+
+	t.Run("rejects invalid locale", func(t *testing.T) {
+		t.Parallel()
+
+		client, _ := coderdtest.CreateAnotherUser(t, adminClient, firstUser.OrganizationID)
+
+		ctx, cancel := context.WithTimeout(context.Background(), testutil.WaitShort)
+		defer cancel()
+
+		locale := codersdk.UserPreferenceLocale("fr")
+		_, err := client.UpdateUserPreferenceSettings(ctx, codersdk.Me, codersdk.UpdateUserPreferenceSettingsRequest{
+			Locale: &locale,
+		})
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid user preference locale.")
+	})
+}
+
 func TestWorkspacesByUser(t *testing.T) {
 	t.Parallel()
 	t.Run("Empty", func(t *testing.T) {
