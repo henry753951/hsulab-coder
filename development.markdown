@@ -69,6 +69,33 @@ CODER_DEV_ADMIN_PASSWORD='YourSecurePassword123!' ./scripts/develop.sh
 | `make pre-push`                           | Run heavier pre-push checks.                                                    |
 | `make MAKE_TIMED=1 test`                  | Run a Make target with timing output.                                           |
 
+## Fork Version
+
+This branch appends an hsulab fork suffix to the upstream-derived Coder
+version. For example, a dev build like:
+
+```text
+2.0.0-devel+02f7a4a0f
+```
+
+becomes:
+
+```text
+2.0.0-devel+02f7a4a0f.hsulab
+```
+
+Override the suffix when building:
+
+```sh
+CODER_FORK_VERSION='hsulab.1' ./scripts/develop.sh
+```
+
+Disable the fork suffix for one command:
+
+```sh
+CODER_FORK_VERSION='' ./scripts/develop.sh
+```
+
 ## Docs Commands
 
 | Command                | Purpose                           |

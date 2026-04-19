@@ -9,6 +9,11 @@
 #
 # If $CODER_RELEASE is not set, the returned version will always be a dev
 # version.
+#
+# Fork builds can append a SemVer build metadata suffix with
+# $CODER_FORK_VERSION. This branch defaults it to "hsulab". Set
+# CODER_FORK_VERSION="" to disable the suffix, or set it to another
+# dot-separated build metadata value like "hsulab.1".
 
 set -euo pipefail
 # shellcheck source=scripts/lib.sh
@@ -71,6 +76,18 @@ if [[ "${CODER_RELEASE:-}" == *t* ]]; then
 	fi
 else
 	version+="-devel+$(git rev-parse --short HEAD)"
+fi
+
+fork_version="${CODER_FORK_VERSION-hsulab}"
+if [[ -n "${fork_version}" ]]; then
+	if [[ ! "${fork_version}" =~ ^[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*$ ]]; then
+		error "version.sh: CODER_FORK_VERSION must be valid SemVer build metadata"
+	fi
+	if [[ "${version}" == *"+"* ]]; then
+		version+=".${fork_version}"
+	else
+		version+="+${fork_version}"
+	fi
 fi
 
 # Remove the "v" prefix.
